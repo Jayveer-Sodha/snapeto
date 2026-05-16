@@ -23,7 +23,8 @@ Everything runs offline after the model downloads once on first launch.
 - **sqflite** for the meal log
 - **fl_chart** for the weekly chart
 - **camera** plugin for capture
-- A hand-curated macros table of 85 common Indian dishes
+- **Macros table sourced from the Indian Nutrient Databank (INDB)** — 1,014 recipes, published by Jaacks LM et al. (2024), derived from ICMR-NIN's Indian Food Composition Tables 2017. ([repo](https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-), [paper](https://doi.org/10.1016/j.cdnut.2024.103789))
+- A 96-entry alias map maps the colloquial names the vision model returns (`rajma`, `palak_paneer`, `roti`) to the INDB recipe keys (`kidney_bean_curry`, `spinach_paneer`, `chapati_roti`), with a substring fallback for unknowns
 - A prompt that forces strict JSON output from the model
 
 ## Requirements
@@ -46,7 +47,17 @@ On first launch the app downloads the Gemma 4 E2B model (~2.5 GB). Use WiFi.
 
 ## Project status
 
-This is a weekend creative project. Macros are approximate — sourced from IFCT 2017, USDA, and INDB. Do not use Snapeto for medical decisions or strict diet planning without consulting a registered dietitian.
+This is a weekend creative project. Macros are taken directly from the **Indian Nutrient Databank (INDB)** — the most authoritative open recipe-level nutrition database for Indian food, derived from ICMR-NIN's IFCT 2017. Do not use Snapeto for medical decisions or strict diet planning without consulting a registered dietitian.
+
+## Data attribution
+
+Nutrition values are sourced from:
+
+> Jaacks LM, Veluguri D, et al. *Development of an Indian Food Composition Database.* Current Developments in Nutrition. 2024;8(7):103789. doi:[10.1016/j.cdnut.2024.103789](https://doi.org/10.1016/j.cdnut.2024.103789)
+>
+> Repository: https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-
+
+INDB is built on the **Indian Food Composition Tables 2017** (ICMR-NIN, Hyderabad).
 
 ## Licence
 
