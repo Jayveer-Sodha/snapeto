@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Snapeto · Design Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Palette — final */
+    --bg: #FFFFFF;
+    --canvas: #F5F8F5;          /* page outside phones */
+    --surface: #FFFFFF;
+    --surface-2: #F3F7F2;
+    --ink: #0A100C;
+    --ink-2: #1B2520;
+    --muted: #6B7368;
+    --line: #E6EBE7;
+    --green: #00B888;           /* primary vivid */
+    --green-2: #06D49C;         /* accent for charts */
+    --green-soft: #DEF6EC;      /* card tint */
+    --green-deep: #02573F;      /* numbers / chart on light */
+    --warn: #E29B19;
+    --danger: #E54B4B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--canvas);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{padding:48px 24px 80px}
+  .hd{max-width:1200px;margin:0 auto 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .hd-lt{display:flex;align-items:center;gap:14px}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-0.5px}
+  h1.title{margin:0;font-size:22px;letter-spacing:-0.5px;font-weight:700}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .nav{display:flex;gap:8px;flex-wrap:wrap}
+  .nav a{font-size:12px;color:var(--ink-2);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:500}
+  .nav a:hover{background:var(--green-soft);border-color:var(--green-soft);color:var(--green-deep)}
+
+  .grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:48px}
+  .frame-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;scroll-margin-top:24px}
+  .frame-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:600}
+  .frame-label strong{color:var(--ink);font-weight:700;text-transform:none;letter-spacing:0;font-size:15px;margin-left:8px}
+
+  /* iPhone bezel */
+  .iphone{width:340px;height:736px;border-radius:50px;background:#0E1311;padding:11px;box-shadow:0 24px 80px rgba(11,30,22,.18),0 4px 12px rgba(0,0,0,.06)}
+  .iphone-inner{width:100%;height:100%;border-radius:40px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:20px;z-index:50}
+  .statusbar{height:46px;padding:14px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;font-weight:600;color:var(--ink);position:relative;z-index:40}
+  .statusbar .right{display:flex;gap:5px;align-items:center;font-size:11px}
+  .statusbar svg{width:14px;height:14px}
+  .home-indicator{position:absolute;left:50%;transform:translateX(-50%);bottom:7px;width:118px;height:4px;background:var(--ink);border-radius:99px;opacity:.85;z-index:60}
+
+  /* Screen content */
+  .screen{flex:1;overflow-y:auto;padding:8px 22px 32px;display:flex;flex-direction:column;gap:18px}
+  .screen::-webkit-scrollbar{display:none}
+  .screen.dark{background:#0B0F0D;color:#F2F5F2}
+
+  .h-eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;font-weight:600;margin:0}
+  .h-title{font-size:32px;letter-spacing:-1px;font-weight:800;line-height:1.05;margin:0}
+  .h-title.lg{font-size:42px}
+
+  .row{display:flex;gap:8px;align-items:center}
+  .spacer{flex:1}
+  .icon-btn{width:36px;height:36px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-2);border:none;cursor:pointer}
+  .icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* Cards */
+  .card{background:var(--surface-2);border-radius:24px;padding:18px}
+  .card.hero{background:var(--ink);color:#fff;padding:22px}
+  .card.green{background:var(--green-soft)}
+  .card.outline{background:#fff;border:1px solid var(--line)}
+
+  .kcal-eyebrow{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1.6px;font-weight:600;text-transform:uppercase;margin:0 0 6px}
+  .kcal-num{font-size:48px;font-weight:800;letter-spacing:-1.4px;line-height:1;margin:0 0 4px;font-family:'Inter';font-feature-settings:"tnum"}
+  .kcal-sub{font-size:13px;color:rgba(255,255,255,.55);margin:0}
+  .kcal-bar{margin-top:14px;height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+  .kcal-bar-fill{height:100%;background:var(--green);border-radius:99px;width:62%;box-shadow:0 0 12px rgba(0,184,136,.4)}
+
+  .macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .macro{background:var(--surface-2);border-radius:18px;padding:14px}
+  .macro .lbl{font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:600;text-transform:uppercase;margin:0}
+  .macro .val{font-size:22px;font-weight:700;letter-spacing:-0.4px;margin:6px 0 0;font-feature-settings:"tnum"}
+  .macro .val span{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
+  .macro .pbar{margin-top:8px;height:4px;background:#dfe5e0;border-radius:99px;overflow:hidden}
+  .macro .pbar i{display:block;height:100%;background:var(--green);border-radius:99px}
+
+  .section-title{font-size:13px;letter-spacing:0;color:var(--muted);font-weight:600;margin:6px 0 4px}
+
+  .meal-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .meal-item:last-child{border-bottom:0}
+  .meal-thumb{width:44px;height:44px;border-radius:14px;background:var(--green-soft) center/cover;flex:none;color:var(--green-deep);font-size:18px;display:grid;place-items:center}
+  .meal-meta{flex:1;min-width:0}
+  .meal-name{font-size:14px;font-weight:600;letter-spacing:-0.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+  .meal-time{font-size:11px;color:var(--muted);margin:2px 0 0}
+  .meal-kcal{font-size:13px;font-weight:600;color:var(--ink);font-feature-settings:"tnum"}
+
+  /* Chart */
+  .chart-wrap{height:96px;display:flex;align-items:flex-end;gap:6px;padding:0 2px}
+  .bar{flex:1;background:var(--surface-2);border-radius:8px 8px 4px 4px;position:relative}
+  .bar i{position:absolute;bottom:0;left:0;right:0;background:var(--green);border-radius:8px 8px 4px 4px}
+  .bar.today i{background:var(--green-deep)}
+  .bar .day{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted);font-weight:500}
+
+  /* FAB */
+  .fab-row{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:0 24px}
+  .fab{background:var(--ink);color:#fff;border:none;border-radius:99px;padding:14px 22px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.15);flex:1;justify-content:center;letter-spacing:-0.2px}
+  .fab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+  .fab.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;flex:none;padding:14px;width:48px}
+
+  /* Camera screen */
+  .cam{background:#000;color:#fff;flex:1;position:relative;border-radius:0}
+  .cam-x{position:absolute;top:16px;left:16px;color:#fff;background:rgba(255,255,255,.12);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+  .cam-x svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+  .cam-viewfinder{position:absolute;inset:60px 24px 140px;border-radius:24px;background:linear-gradient(135deg,#3a4a3f,#22302a 50%,#162520);box-shadow:inset 0 0 40px rgba(0,0,0,.4);display:grid;place-items:center;color:rgba(255,255,255,.4);font-size:12px;letter-spacing:.4px}
+  .cam-shutter{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35);cursor:pointer}
+  .cam-helper{position:absolute;bottom:130px;left:0;right:0;text-align:center;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.2px}
+
+  /* Recognising */
+  .recog{position:absolute;inset:0;background:#0B0F0D;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  .recog-thumb{width:230px;height:230px;border-radius:30px;background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400') center/cover;box-shadow:0 20px 60px rgba(0,184,136,.25),0 0 0 1px rgba(255,255,255,.05)}
+  .recog-status{margin-top:32px;font-size:20px;font-weight:600;letter-spacing:-0.3px}
+  .recog-dots{margin-top:12px;display:flex;gap:6px}
+  .recog-dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;animation:pulse 1.4s ease-in-out infinite}
+  .recog-dots i:nth-child(2){animation-delay:.2s}
+  .recog-dots i:nth-child(3){animation-delay:.4s}
+  @keyframes pulse{0%,80%,100%{opacity:.3;transform:scale(0.9)}40%{opacity:1;transform:scale(1.2)}}
+  .recog-foot{position:absolute;bottom:36px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.4px}
+  .recog-x{position:absolute;top:18px;left:18px;color:rgba(255,255,255,.7);cursor:pointer}
+
+  /* Refine screen */
+  .refine-photo{width:100%;aspect-ratio:1/1;border-radius:24px;background:url('https://images.unsplash.com/photo-1567337710282-00832b415979?w=600') center/cover;margin-top:8px;cursor:pointer;position:relative}
+  .refine-photo::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+  .refine-photo-tap{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px);letter-spacing:.4px}
+  .dish-block{background:var(--surface-2);border-radius:20px;padding:16px}
+  .dish-name{font-size:18px;font-weight:700;letter-spacing:-0.3px;margin:0}
+  .dish-serving{font-size:12px;color:var(--muted);margin:2px 0 14px}
+  .seg-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .seg-label{width:60px;font-size:12px;color:var(--muted);font-weight:500}
+  .seg{display:flex;background:#fff;border-radius:99px;padding:3px;gap:2px;border:1px solid var(--line);flex:1;justify-content:space-around}
+  .seg .pill{padding:6px 12px;border-radius:99px;font-size:12px;color:var(--ink-2);font-weight:500;cursor:pointer}
+  .seg .pill.on{background:var(--green);color:#fff;font-weight:600}
+  .ghee-row{display:flex;align-items:center;gap:10px;padding:10px 0 4px}
+  .ghee-row .toggle{margin-left:auto;width:38px;height:22px;background:#cfd5d0;border-radius:99px;position:relative;cursor:pointer}
+  .ghee-row .toggle.on{background:var(--green)}
+  .ghee-row .toggle::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s}
+  .ghee-row .toggle.on::after{left:18px}
+  .preview-chip{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:500;color:var(--ink-2);font-feature-settings:"tnum"}
+  .preview-chip b{color:var(--green-deep)}
+  .save-btn{margin-top:18px;background:var(--green);color:#fff;border-radius:18px;padding:14px;text-align:center;font-weight:600;font-size:15px;letter-spacing:-0.2px;cursor:pointer;box-shadow:0 6px 18px rgba(0,184,136,.32)}
+
+  /* Photo viewer */
+  .photo-viewer{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center}
+  .photo-viewer img{max-width:100%;max-height:100%}
+  .photo-viewer .pv-x{position:absolute;top:14px;left:14px;color:#fff;background:rgba(255,255,255,.18);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;backdrop-filter:blur(8px)}
+  .photo-viewer .pv-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+  .photo-viewer .pv-bottom{position:absolute;bottom:32px;left:24px;right:24px;color:#fff;text-align:center;font-size:13px;background:rgba(0,0,0,.45);padding:10px 16px;border-radius:14px;backdrop-filter:blur(8px)}
+
+  /* Meal detail */
+  .md-hero{margin:0 -22px;height:280px;background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800') center/cover}
+  .md-back{position:absolute;top:54px;left:18px;background:rgba(255,255,255,.85);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;z-index:30;backdrop-filter:blur(8px)}
+  .md-back svg{width:18px;height:18px}
+  .md-card{margin-top:-32px;background:#fff;border-radius:28px;padding:22px;position:relative;z-index:5;box-shadow:0 -8px 32px rgba(0,0,0,.08)}
+  .md-meta{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;font-weight:600}
+  .md-title{font-size:24px;font-weight:700;letter-spacing:-0.6px;margin:4px 0 12px}
+  .md-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+  .md-stat .l{font-size:9px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;font-weight:600}
+  .md-stat .v{font-size:18px;font-weight:700;letter-spacing:-0.4px;font-feature-settings:"tnum"}
+
+  /* Calendar / History */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal .d{aspect-ratio:1/1;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:12px;color:var(--ink-2);font-weight:500;position:relative}
+  .cal .d.has{background:var(--green-soft);color:var(--green-deep);font-weight:600}
+  .cal .d.today{background:var(--green);color:#fff;font-weight:700}
+  .cal .d.off{color:#c5cac6;background:transparent}
+  .cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+  .cal-head span{text-align:center;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;font-weight:600}
+  .cal-month{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+  .cal-month .name{font-size:18px;font-weight:700;letter-spacing:-0.4px;margin:0}
+  .cal-month .navbtn{width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}
+  .cal-month .navbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* Insights */
+  .insight-stat{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:14px 18px;background:var(--surface-2);border-radius:18px}
+  .insight-stat .lbl{font-size:13px;color:var(--ink-2);margin:0;font-weight:500}
+  .insight-stat .val{font-size:22px;font-weight:700;letter-spacing:-0.4px;font-feature-settings:"tnum";color:var(--green-deep)}
+  .insight-stat .sub{font-size:11px;color:var(--muted);margin:2px 0 0}
+  .insight-stat.warn .val{color:var(--warn)}
+
+  .donut{width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--green) 0 35%, var(--green-2) 35% 60%, #cfd5d0 60% 100%);display:grid;place-items:center;margin:0 auto}
+  .donut-inner{width:96px;height:96px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center}
+  .donut-inner .v{font-size:22px;font-weight:800;letter-spacing:-0.4px;font-feature-settings:"tnum";line-height:1}
+  .donut-inner .l{font-size:9px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;font-weight:600;margin-top:2px}
+  .legend{display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:11px;color:var(--muted)}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+  /* Chat */
+  .chat-wrap{display:flex;flex-direction:column;height:100%;background:var(--bg)}
+  .chat-head{padding:12px 22px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  .chat-head .av{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;letter-spacing:-0.4px}
+  .chat-head h2{font-size:15px;margin:0;font-weight:700;letter-spacing:-0.3px}
+  .chat-head .pulse{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green-deep)}
+  .chat-head .pulse i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(0,184,136,.18)}
+  .msgs{flex:1;overflow-y:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:84%;padding:12px 14px;border-radius:18px;font-size:13px;line-height:1.5;letter-spacing:-0.1px}
+  .msg.user{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:6px}
+  .msg.bot{align-self:flex-start;background:var(--surface-2);color:var(--ink);border-bottom-left-radius:6px}
+  .msg.bot b{color:var(--green-deep);font-weight:600}
+  .chat-suggest{padding:0 18px 8px;display:flex;gap:6px;flex-wrap:wrap}
+  .chat-suggest .s{font-size:11px;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--ink-2);font-weight:500;cursor:pointer}
+  .chat-input{padding:10px 14px 18px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--line)}
+  .chat-input input{flex:1;border:0;background:var(--surface-2);padding:12px 16px;font-size:14px;border-radius:99px;outline:none;color:var(--ink);font-family:inherit}
+  .chat-input button{background:var(--green);color:#fff;border:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+  .chat-input button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4}
+
+  /* Profile */
+  .pf-card{background:var(--surface-2);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px}
+  .pf-av{width:54px;height:54px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;font-size:22px;color:var(--green-deep);font-weight:700}
+  .pf-card h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-0.3px}
+  .pf-card .pf-sub{font-size:12px;color:var(--muted);margin:2px 0 0}
+  .pf-section{margin-top:18px}
+  .pf-section-title{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;font-weight:600;margin:0 0 10px}
+  .pf-row{display:flex;align-items:center;padding:14px 16px;background:var(--surface-2);border-radius:14px;margin-bottom:6px}
+  .pf-row .l{font-size:13px;font-weight:500;color:var(--ink-2)}
+  .pf-row .v{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+  .pf-row .v svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;margin-left:4px;vertical-align:middle}
+
+  /* Settings */
+  .settings-group{margin-top:14px}
+  .settings-row{display:flex;align-items:center;padding:14px 16px;background:var(--surface-2);border-radius:14px;margin-bottom:6px;gap:12px}
+  .settings-row .ic{width:32px;height:32px;border-radius:10px;background:var(--green-soft);display:grid;place-items:center;color:var(--green-deep);flex:none}
+  .settings-row .ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+  .settings-row .lbl{font-size:13px;font-weight:500;color:var(--ink)}
+  .settings-row .desc{font-size:11px;color:var(--muted);margin:2px 0 0}
+  .settings-row .chev{margin-left:auto;color:var(--muted)}
+  .settings-row .chev svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* About */
+  .about-hero{padding:28px 0 4px;text-align:center}
+  .about-hero .badge{display:inline-block;background:var(--green-soft);color:var(--green-deep);font-size:11px;font-weight:600;padding:4px 12px;border-radius:99px;letter-spacing:.4px;margin-bottom:14px}
+  .about-hero h1{font-size:42px;font-weight:800;letter-spacing:-1.4px;margin:0}
+  .about-hero p{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+  .about-attr{margin-top:18px;background:var(--surface-2);border-radius:18px;padding:18px}
+  .about-attr h4{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:-0.2px}
+  .about-attr p{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+  .about-attr a{color:var(--green-deep);text-decoration:none;font-weight:600}
+
+  /* Onboarding */
+  .ob-wrap{padding:32px 4px 0;display:flex;flex-direction:column;flex:1;gap:18px}
+  .ob-eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--green-deep);text-transform:uppercase;font-weight:700}
+  .ob-h{font-size:38px;letter-spacing:-1.2px;font-weight:800;line-height:1.05;margin:0}
+  .ob-body{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+  .ob-feature{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:16px;padding:12px 14px}
+  .ob-feature .ic{width:34px;height:34px;border-radius:10px;background:var(--green-soft);color:var(--green-deep);display:grid;place-items:center;flex:none}
+  .ob-feature .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+  .ob-feature .l{font-size:13px;font-weight:600;color:var(--ink);margin:0}
+  .ob-feature .s{font-size:11px;color:var(--muted);margin:2px 0 0}
+  .ob-cta{background:var(--ink);color:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:600;font-size:15px;margin-top:auto}
+  .ob-cta-small{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+
+  /* Empty states */
+  .empty{padding:48px 16px;text-align:center;color:var(--muted)}
+  .empty .ic{width:64px;height:64px;border-radius:20px;background:var(--green-soft);color:var(--green-deep);display:grid;place-items:center;margin:0 auto 14px}
+  .empty .ic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .empty p{font-size:13px;margin:0;line-height:1.5}
+
+  /* footer */
+  .footer{max-width:900px;margin:48px auto 0;text-align:center;color:var(--muted);font-size:12px;padding:24px}
+  .footer code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:11px}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-lt">
+    <div class="logo">S</div>
+    <div>
+      <h1 class="title">Snapeto · Design Direction</h1>
+      <p class="sub">13 screens · white + vibrant green · health-tech minimal · Inter typeface</p>
+    </div>
+  </div>
+  <div class="nav">
+    <a href="#s1">Onboarding</a>
+    <a href="#s2">Home</a>
+    <a href="#s3">Camera</a>
+    <a href="#s4">Recognising</a>
+    <a href="#s5">Refine</a>
+    <a href="#s6">Photo</a>
+    <a href="#s7">Meal</a>
+    <a href="#s8">History</a>
+    <a href="#s9">Insights</a>
+    <a href="#s10">Chat</a>
+    <a href="#s11">Profile</a>
+    <a href="#s12">Settings</a>
+    <a href="#s13">About</a>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 — Onboarding -->
+  <div id="s1" class="frame-wrap">
+    <div class="frame-label">01 <strong>Onboarding</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen" style="padding:0 26px 28px">
+        <div class="ob-wrap">
+          <div class="ob-eyebrow">Welcome to Snapeto</div>
+          <h1 class="ob-h">Snap your meal.<br/>See your macros.</h1>
+          <p class="ob-body">Built for Indian cuisine. Runs Gemma 4 on your device. Nothing leaves your phone — ever.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+            <div class="ob-feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-0.5 8-5 8-10V6l-8-4z"/></svg></div><div><p class="l">100% offline</p><p class="s">No accounts, no cloud, no tracking</p></div></div>
+            <div class="ob-feature"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div><div><p class="l">1,014 Indian dishes</p><p class="s">Sourced from ICMR-NIN INDB</p></div></div>
+            <div class="ob-feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M12 7v5l3 2"/></svg></div><div><p class="l">3 seconds per meal</p><p class="s">Snap → refine → log</p></div></div>
+          </div>
+          <div class="ob-cta">Get started</div>
+          <p class="ob-cta-small">Model downloads on next screen · ~2.4 GB · WiFi recommended</p>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 2 — Home -->
+  <div id="s2" class="frame-wrap">
+    <div class="frame-label">02 <strong>Home / Today</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen" style="padding-top:14px">
+        <div class="row">
+          <div>
+            <p class="h-eyebrow" style="margin:0">Thu · 16 May</p>
+            <h1 class="h-title lg" style="margin-top:2px">Today</h1>
+          </div>
+          <div class="spacer"></div>
+          <button class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></button>
+        </div>
+        <div class="card hero">
+          <p class="kcal-eyebrow">Calories</p>
+          <p class="kcal-num">1,247<span style="font-size:14px;font-weight:500;color:rgba(255,255,255,.55);letter-spacing:0;margin-left:6px">/ 2,000 kcal</span></p>
+          <p class="kcal-sub">753 kcal remaining</p>
+          <div class="kcal-bar"><div class="kcal-bar-fill"></div></div>
+        </div>
+        <div class="macro-row">
+          <div class="macro"><p class="lbl">Protein</p><p class="val">62<span>/ 125 g</span></p><div class="pbar"><i style="width:49%"></i></div></div>
+          <div class="macro"><p class="lbl">Carbs</p><p class="val">148<span>/ 250 g</span></p><div class="pbar"><i style="width:59%"></i></div></div>
+          <div class="macro"><p class="lbl">Fat</p><p class="val">42<span>/ 67 g</span></p><div class="pbar"><i style="width:63%"></i></div></div>
+        </div>
+        <p class="section-title">Last 7 days</p>
+        <div class="card outline" style="padding:14px 12px 26px">
+          <div class="chart-wrap">
+            <div class="bar"><i style="height:46%"></i><span class="day">F</span></div>
+            <div class="bar"><i style="height:64%"></i><span class="day">S</span></div>
+            <div class="bar"><i style="height:38%"></i><span class="day">S</span></div>
+            <div class="bar"><i style="height:72%"></i><span class="day">M</span></div>
+            <div class="bar"><i style="height:55%"></i><span class="day">T</span></div>
+            <div class="bar"><i style="height:48%"></i><span class="day">W</span></div>
+            <div class="bar today"><i style="height:62%"></i><span class="day">T</span></div>
+          </div>
+        </div>
+        <p class="section-title">Meals today · 3</p>
+        <div>
+          <div class="meal-item"><div class="meal-thumb">🥣</div><div class="meal-meta"><p class="meal-name">Poha</p><p class="meal-time">8:24 am · breakfast</p></div><span class="meal-kcal">312 kcal</span></div>
+          <div class="meal-item"><div class="meal-thumb">🍛</div><div class="meal-meta"><p class="meal-name">Dal makhani, Chapati × 2</p><p class="meal-time">1:08 pm · lunch</p></div><span class="meal-kcal">582 kcal</span></div>
+          <div class="meal-item"><div class="meal-thumb">🥗</div><div class="meal-meta"><p class="meal-name">Masala chai, Khaman</p><p class="meal-time">5:30 pm · snack</p></div><span class="meal-kcal">353 kcal</span></div>
+        </div>
+      </div>
+      <div class="fab-row">
+        <button class="fab secondary"><svg viewBox="0 0 24 24"><path d="M3 4h18M3 12h18M3 20h18"/></svg></button>
+        <button class="fab"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M21 19V8a2 2 0 00-2-2h-3l-1.7-2H9.7L8 6H5a2 2 0 00-2 2v11a2 2 0 002 2h14a2 2 0 002-2z"/></svg>Snap a meal</button>
+        <button class="fab secondary"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 12h6M12 9v6"/></svg></button>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 3 — Camera -->
+  <div id="s3" class="frame-wrap">
+    <div class="frame-label">03 <strong>Camera</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="cam">
+        <div class="cam-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <div class="cam-viewfinder">camera preview</div>
+        <div class="cam-helper">Centre your plate · hold steady</div>
+        <div class="cam-shutter"></div>
+      </div>
+      <div class="home-indicator" style="background:#fff;opacity:.85"></div>
+    </div></div>
+  </div>
+
+  <!-- 4 — Recognising -->
+  <div id="s4" class="frame-wrap">
+    <div class="frame-label">04 <strong>Recognising</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="recog">
+        <div class="recog-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <div class="recog-thumb"></div>
+        <div class="recog-status">Looking at your plate</div>
+        <div class="recog-dots"><i></i><i></i><i></i></div>
+        <div class="recog-foot">Gemma 4 · on your device · no internet needed</div>
+      </div>
+      <div class="home-indicator" style="background:#fff;opacity:.85"></div>
+    </div></div>
+  </div>
+
+  <!-- 5 — Refine -->
+  <div id="s5" class="frame-wrap">
+    <div class="frame-label">05 <strong>Refine</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen" style="padding-top:8px;padding-bottom:78px">
+        <div class="row">
+          <button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <h2 style="margin:0 0 0 8px;font-size:20px;font-weight:700;letter-spacing:-0.4px">Refine</h2>
+        </div>
+        <div class="refine-photo">
+          <span class="refine-photo-tap">Tap to view</span>
+        </div>
+        <div class="dish-block">
+          <p class="dish-name">Dhokla</p>
+          <p class="dish-serving">4 pieces · 120 g</p>
+          <div class="seg-row"><span class="seg-label">Portion</span><div class="seg"><span class="pill">Small</span><span class="pill on">Medium</span><span class="pill">Large</span><span class="pill">XL</span></div></div>
+          <div class="seg-row"><span class="seg-label">Made at</span><div class="seg"><span class="pill on">Home</span><span class="pill">Restaurant</span></div></div>
+          <div class="seg-row"><span class="seg-label">Oil</span><div class="seg"><span class="pill">Light</span><span class="pill on">Normal</span><span class="pill">Oily</span></div></div>
+          <div class="ghee-row"><span style="font-size:13px;font-weight:500">Ghee on top</span><div class="toggle"></div></div>
+          <div class="preview-chip">180 kcal · P <b>7g</b> · C <b>26g</b> · F <b>5g</b></div>
+        </div>
+        <div class="dish-block">
+          <p class="dish-name">Green chutney</p>
+          <p class="dish-serving">2 tbsp · 30 g</p>
+          <div class="seg-row"><span class="seg-label">Portion</span><div class="seg"><span class="pill on">Small</span><span class="pill">Medium</span><span class="pill">Large</span><span class="pill">XL</span></div></div>
+          <div class="preview-chip">28 kcal · P <b>1g</b> · C <b>2g</b> · F <b>2g</b></div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:14px;left:18px;right:18px"><div class="save-btn">Save to log · 208 kcal</div></div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 6 — Photo viewer -->
+  <div id="s6" class="frame-wrap">
+    <div class="frame-label">06 <strong>Photo viewer (tap photo)</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="photo-viewer" style="background:#000 url('https://images.unsplash.com/photo-1567337710282-00832b415979?w=800') center/cover">
+        <div class="pv-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <div class="pv-bottom">Today · 1:08 pm · pinch to zoom</div>
+      </div>
+      <div class="home-indicator" style="background:#fff;opacity:.85"></div>
+    </div></div>
+  </div>
+
+  <!-- 7 — Meal detail -->
+  <div id="s7" class="frame-wrap">
+    <div class="frame-label">07 <strong>Meal detail</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar" style="color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);z-index:30"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="md-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="screen" style="padding:0;flex:1">
+        <div class="md-hero"></div>
+        <div class="md-card">
+          <p class="md-meta">Thu, 16 May · 1:08 pm</p>
+          <h1 class="md-title">Dal makhani · Chapati × 2</h1>
+          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5">Home-cooked · light oil · no ghee on top. Plated with cucumber salad and pickle.</p>
+          <div class="md-stats">
+            <div class="md-stat"><div class="l">Cal</div><div class="v">582</div></div>
+            <div class="md-stat"><div class="l">Prot</div><div class="v">22<span style="font-size:11px;color:var(--muted)">g</span></div></div>
+            <div class="md-stat"><div class="l">Carbs</div><div class="v">74<span style="font-size:11px;color:var(--muted)">g</span></div></div>
+            <div class="md-stat"><div class="l">Fat</div><div class="v">18<span style="font-size:11px;color:var(--muted)">g</span></div></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:16px">
+            <button style="flex:1;background:var(--surface-2);border:0;border-radius:14px;padding:12px;font-size:13px;font-weight:600;color:var(--ink-2)">Edit</button>
+            <button style="flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;font-weight:600;color:var(--danger)">Delete</button>
+          </div>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 8 — History / Calendar -->
+  <div id="s8" class="frame-wrap">
+    <div class="frame-label">08 <strong>History</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen">
+        <h1 class="h-title lg" style="margin:6px 0 14px">History</h1>
+        <div class="cal-month"><p class="name">May 2026</p><div style="display:flex;gap:6px"><div class="navbtn"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><div class="navbtn"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div></div>
+        <div class="cal-head"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="cal">
+          <div class="d off">28</div><div class="d off">29</div><div class="d off">30</div><div class="d">1</div><div class="d has">2</div><div class="d has">3</div><div class="d">4</div>
+          <div class="d has">5</div><div class="d has">6</div><div class="d">7</div><div class="d has">8</div><div class="d has">9</div><div class="d has">10</div><div class="d has">11</div>
+          <div class="d has">12</div><div class="d has">13</div><div class="d has">14</div><div class="d has">15</div><div class="d today">16</div><div class="d off">17</div><div class="d off">18</div>
+          <div class="d off">19</div><div class="d off">20</div><div class="d off">21</div><div class="d off">22</div><div class="d off">23</div><div class="d off">24</div><div class="d off">25</div>
+          <div class="d off">26</div><div class="d off">27</div><div class="d off">28</div><div class="d off">29</div><div class="d off">30</div><div class="d off">31</div><div class="d off">1</div>
+        </div>
+        <p class="section-title" style="margin-top:24px">15-day streak 🔥</p>
+        <div class="card green" style="padding:16px">
+          <p style="margin:0;font-size:13px;color:var(--green-deep);font-weight:500;line-height:1.5">You've logged at least one meal every day since May 2. Your longest streak so far!</p>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 9 — Insights -->
+  <div id="s9" class="frame-wrap">
+    <div class="frame-label">09 <strong>Insights</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen">
+        <h1 class="h-title lg" style="margin:6px 0 14px">Insights</h1>
+        <p class="section-title" style="margin:0 0 8px">Last 30 days · macro split</p>
+        <div class="card" style="background:#fff;border:1px solid var(--line);padding:22px 18px">
+          <div class="donut"><div class="donut-inner"><div><div class="v">1,840</div><div class="l">Avg kcal/day</div></div></div></div>
+          <div class="legend"><span><i style="background:var(--green)"></i>Carbs 50%</span><span><i style="background:var(--green-2)"></i>Protein 25%</span><span><i style="background:#cfd5d0"></i>Fat 25%</span></div>
+        </div>
+        <p class="section-title" style="margin-top:16px">Patterns we noticed</p>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="insight-stat"><div><p class="lbl">Highest-calorie day</p><p class="sub">Sunday avg</p></div><div class="val">2,310</div></div>
+          <div class="insight-stat"><div><p class="lbl">Fat — restaurant meals</p><p class="sub">+38% vs home meals</p></div><div class="val">+38%</div></div>
+          <div class="insight-stat warn"><div><p class="lbl">Protein on rest days</p><p class="sub">below your target</p></div><div class="val">-14%</div></div>
+          <div class="insight-stat"><div><p class="lbl">Top dish · 8 logs</p><p class="sub">Chapati / Roti</p></div><div class="val">🫓</div></div>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 10 — Chat -->
+  <div id="s10" class="frame-wrap">
+    <div class="frame-label">10 <strong>Chat with Gemma</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="chat-wrap">
+        <div class="chat-head">
+          <div class="av">S</div>
+          <div><h2>Ask Snapeto</h2><p style="margin:0;font-size:11px;color:var(--muted)">Gemma 4 · on-device · sees your log</p></div>
+          <div class="pulse"><i></i> live</div>
+        </div>
+        <div class="msgs">
+          <div class="msg bot">Hi Jayveer 👋 I can see your log. What would you like to know?</div>
+          <div class="msg user">How much protein did I have today?</div>
+          <div class="msg bot">You're at <b>62 g protein</b> so far today (target 125 g). Lunch — dal makhani + 2 chapatis — gave you most of it.</div>
+          <div class="msg user">Is dal makhani okay for dinner if I'm cutting?</div>
+          <div class="msg bot">It's rich — about <b>280 kcal / katori</b> with cream and butter. If you're cutting, swap to <b>dal tadka</b> or <b>moong dal</b> — same protein, ~40% fewer kcal. Pair with one phulka instead of butter naan.</div>
+        </div>
+        <div class="chat-suggest">
+          <span class="s">Suggest a light dinner</span>
+          <span class="s">Weekly fat trend</span>
+          <span class="s">Indian high-protein veg</span>
+        </div>
+        <div class="chat-input">
+          <input value="What did I eat too much of this week?" />
+          <button><svg viewBox="0 0 24 24"><path d="M5 12l14-7-4 7 4 7-14-7z"/></svg></button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 11 — Profile -->
+  <div id="s11" class="frame-wrap">
+    <div class="frame-label">11 <strong>Profile</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen">
+        <h1 class="h-title lg" style="margin:6px 0 14px">Profile</h1>
+        <div class="pf-card">
+          <div class="pf-av">JS</div>
+          <div><h3>Jayveer Sodha</h3><p class="pf-sub">29 · Male · 72 kg · 178 cm</p></div>
+        </div>
+        <div class="pf-section">
+          <p class="pf-section-title">About you</p>
+          <div class="pf-row"><span class="l">Age</span><span class="v">29</span></div>
+          <div class="pf-row"><span class="l">Sex</span><span class="v">Male</span></div>
+          <div class="pf-row"><span class="l">Weight</span><span class="v">72 kg</span></div>
+          <div class="pf-row"><span class="l">Height</span><span class="v">178 cm</span></div>
+        </div>
+        <div class="pf-section">
+          <p class="pf-section-title">Your cuisine</p>
+          <div class="pf-row"><span class="l">Region</span><span class="v">North India <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+          <div class="pf-row"><span class="l">Diet</span><span class="v">Vegetarian <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+          <div class="pf-row"><span class="l">Native cuisine</span><span class="v">Gujarati <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <div class="pf-section">
+          <p class="pf-section-title">Goal</p>
+          <div class="pf-row"><span class="l">Goal</span><span class="v">Maintain <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+          <div class="pf-row"><span class="l">Activity</span><span class="v">Moderate <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+          <div class="pf-row"><span class="l">Daily target</span><span class="v">2,000 kcal</span></div>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 12 — Settings -->
+  <div id="s12" class="frame-wrap">
+    <div class="frame-label">12 <strong>Settings</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen">
+        <h1 class="h-title lg" style="margin:6px 0 14px">Settings</h1>
+        <p class="pf-section-title">Appearance</p>
+        <div class="settings-group">
+          <div class="settings-row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></div><div><p class="lbl">Theme</p><p class="desc">System (light / dark auto)</p></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+          <div class="settings-row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M9 9h6v6H9z"/></svg></div><div><p class="lbl">Units</p><p class="desc">Metric · grams · kcal</p></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <p class="pf-section-title" style="margin-top:18px">Model</p>
+        <div class="settings-group">
+          <div class="settings-row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><div><p class="lbl">Gemma 4 E2B</p><p class="desc">2.4 GB · installed on device</p></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <p class="pf-section-title" style="margin-top:18px">Data</p>
+        <div class="settings-group">
+          <div class="settings-row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M5 12l7 7 7-7"/></svg></div><div><p class="lbl">Export meal log</p><p class="desc">CSV · 92 meals</p></div><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>
+          <div class="settings-row" style="background:#fff;border:1px solid var(--line)"><div class="ic" style="background:#FBEBEB;color:var(--danger)"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M5 6l1 14h12l1-14"/></svg></div><div><p class="lbl" style="color:var(--danger)">Reset everything</p><p class="desc">Clear log, profile, model</p></div></div>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+  <!-- 13 — About -->
+  <div id="s13" class="frame-wrap">
+    <div class="frame-label">13 <strong>About</strong></div>
+    <div class="iphone"><div class="iphone-inner">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">5G ●●● 81%</span></div>
+      <div class="screen">
+        <div class="about-hero">
+          <span class="badge">v1.0 · weekend build</span>
+          <h1>Snapeto</h1>
+          <p>Snap your meal · See your macros · 100% offline · Built by Jayveer Sodha</p>
+        </div>
+        <div class="about-attr">
+          <h4>Nutrition data</h4>
+          <p>Sourced from the <b>Indian Nutrient Databank (INDB)</b>, an open-access database of 1,014 Indian recipes by Jaacks LM et al., 2024 — built on ICMR-NIN's Indian Food Composition Tables 2017. <a href="#">Read paper →</a></p>
+        </div>
+        <div class="about-attr">
+          <h4>AI model</h4>
+          <p>On-device inference via <b>Gemma 4 E2B</b> (Google · Apache 2.0) through the LiteRT-LM runtime. Nothing about your meals leaves your phone. <a href="#">Model card →</a></p>
+        </div>
+        <div class="about-attr">
+          <h4>Licence</h4>
+          <p>Source available under <b>PolyForm Noncommercial 1.0.0</b>. Free to use, study, modify, and share — not for resale or hosted commercial use. <a href="#">Source code →</a></p>
+        </div>
+        <div class="about-attr" style="background:var(--green-soft)">
+          <h4 style="color:var(--green-deep)">Built in a weekend</h4>
+          <p style="color:var(--green-deep)">Part of a series — every weekend, one shipped thing. Follow along on LinkedIn. <a href="#" style="color:var(--green-deep)">@jayveer-sodha →</a></p>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Snapeto design preview · 13 screens · static HTML mockup · saved at <code>_design/preview.html</code><br/>
+  Approve → translate to Flutter. Reject specific screens → I redo.
+</div>
+
+</body>
+</html>

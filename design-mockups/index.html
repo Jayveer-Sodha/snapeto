@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Snapeto · Design mockups</title>
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  body {
+    background: var(--canvas);
+    min-height: 100vh;
+    padding: 60px 40px 80px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  header {
+    margin-bottom: 44px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  header .left { max-width: 720px; }
+  header h1 {
+    font: 800 40px/1.05 'Inter';
+    letter-spacing: -1.2px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  header h1 .accent { color: var(--green); }
+  header .sub {
+    font: 500 16px/1.5 'Inter';
+    color: var(--muted);
+    margin: 0;
+  }
+  header .meta {
+    font: 600 12px/1 'Inter';
+    color: var(--green-deep);
+    background: var(--green-soft);
+    padding: 8px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Section */
+  .section-label {
+    font: 700 12px/1 'Inter';
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 36px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: ""; flex: 1; height: 1px; background: var(--line);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .grid.row-2 { grid-template-columns: repeat(2, 1fr); max-width: 880px; }
+
+  .card-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(10,16,12,0.08);
+  }
+  .preview {
+    background: var(--canvas);
+    height: 460px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  /* Render the actual phone shrunk */
+  .preview iframe {
+    width: 393px;
+    height: 852px;
+    transform: scale(0.52);
+    transform-origin: center center;
+    border: 0;
+    pointer-events: none;
+    border-radius: 0;
+  }
+  .preview .frame-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top, rgba(0,184,136,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .card-body { padding: 18px 20px 20px; }
+  .card-body .tag {
+    font: 700 11px/1 'Inter';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .card-body h3 {
+    font: 700 18px/1.2 'Inter';
+    letter-spacing: -0.4px;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .card-body p {
+    font: 500 13px/1.55 'Inter';
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Token strip */
+  .tokens {
+    margin: 36px 0 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+  }
+  .tokens .label {
+    font: 700 11px/1 'Inter';
+    color: var(--muted);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 12px/1 'Inter';
+    color: var(--ink);
+  }
+  .swatch i {
+    width: 22px; height: 22px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    display: inline-block;
+  }
+  .swatch code {
+    font: 600 11px/1 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font: 500 12px/1.5 'Inter';
+    color: var(--muted);
+  }
+  footer code {
+    font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace;
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="left">
+      <h1>Snapeto · <span class="accent">design mockups</span></h1>
+      <p class="sub">Hi-fi iPhone 17 prototypes for the dashboard redesign, refined logging flow, and updated camera. Tokens lifted verbatim from <code style="font-family:'JetBrains Mono',monospace;">lib/theme/app_theme.dart</code>. Real Unsplash imagery, Inter type, 24px card radii. Click any tile to open the full prototype — interactions are live (dropdowns, delete-confirm, shutter→refine).</p>
+    </div>
+    <div class="meta">3 dashboard directions · 2 screens · 1 token system</div>
+  </header>
+
+  <div class="section-label">Dashboard directions</div>
+
+  <div class="grid">
+    <a class="card-tile" href="dashboard-v1.html">
+      <div class="preview">
+        <div class="frame-glow"></div>
+        <iframe src="dashboard-v1.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">V1 · Calm sections</div>
+        <h3>Closest to today’s Flutter DNA</h3>
+        <p>Vertical sections with 56px photo-led meal rows, green hero summary, per-section kcal totals. Familiar, low-risk, easy port.</p>
+      </div>
+    </a>
+
+    <a class="card-tile" href="dashboard-v2.html">
+      <div class="preview">
+        <div class="frame-glow"></div>
+        <iframe src="dashboard-v2.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">V2 · Timeline</div>
+        <h3>Chronological day, sticky bands</h3>
+        <p>Continuous feed with sticky Morning / Midday / Afternoon / Evening headers. Reads like a diary — best for users who graze, not eat by category.</p>
+      </div>
+    </a>
+
+    <a class="card-tile" href="dashboard-v3.html">
+      <div class="preview">
+        <div class="frame-glow"></div>
+        <iframe src="dashboard-v3.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">V3 · Plate grid</div>
+        <h3>Apple-Photos vibe, very photo-forward</h3>
+        <p>Horizontal-scroll square plate strips per section. Food does the talking. Highest visual delight, slightly heavier scroll.</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-label">Flow screens</div>
+
+  <div class="grid row-2">
+    <a class="card-tile" href="refine.html">
+      <div class="preview">
+        <div class="frame-glow"></div>
+        <iframe src="refine.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Refine</div>
+        <h3>Meal-type dropdown above Save</h3>
+        <p>New Meal type field with Breakfast / Lunch / Snacks / Dinner plus <strong>Custom…</strong> that reveals an inline input.</p>
+      </div>
+    </a>
+
+    <a class="card-tile" href="camera.html">
+      <div class="preview">
+        <div class="frame-glow"></div>
+        <iframe src="camera.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Camera</div>
+        <h3>Gallery picker left of the shutter</h3>
+        <p>44×44 glass thumbnail to the left of the shutter for picking from photos. Big circular shutter centered, flip-camera right.</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="tokens">
+    <span class="label">Tokens</span>
+    <div class="swatch"><i style="background:#00B888"></i><code>#00B888</code> green</div>
+    <div class="swatch"><i style="background:#06D49C"></i><code>#06D49C</code> green-accent</div>
+    <div class="swatch"><i style="background:#DEF6EC"></i><code>#DEF6EC</code> green-soft</div>
+    <div class="swatch"><i style="background:#02573F"></i><code>#02573F</code> green-deep</div>
+    <div class="swatch"><i style="background:#0A100C"></i><code>#0A100C</code> ink</div>
+    <div class="swatch"><i style="background:#6B7368"></i><code>#6B7368</code> muted</div>
+    <div class="swatch"><i style="background:#F3F7F2"></i><code>#F3F7F2</code> field bg</div>
+    <div class="swatch"><i style="background:#E6EBE7"></i><code>#E6EBE7</code> line</div>
+    <div class="swatch" style="margin-left:auto;color:var(--muted);"><code style="background:var(--surface-2);padding:4px 8px;border-radius:6px;">Inter · 24px card · 999 pill</code></div>
+  </div>
+
+  <footer>
+    Open the tiles in their own tab for full interactivity (dropdowns, menus, delete modals). Frames are iPhone 17 logical · 393×852, status bar at 9:41, Dynamic Island 124×36, home indicator pill.
+  </footer>
+
+</div>
+</body>
+</html>

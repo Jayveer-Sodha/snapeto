@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import '../models/macros.dart';
+import '../theme/app_theme.dart';
 
+/// Tonal, distinguished macro tile. Each macro gets its own subtle accent
+/// so the row reads as 3 distinct nutrients, not 3 identical chips.
 class MacroTile extends StatelessWidget {
   final String label;
   final double value;
   final double? target;
   final String unit;
+  final Color accent;
 
   const MacroTile({
     super.key,
@@ -13,55 +17,77 @@ class MacroTile extends StatelessWidget {
     required this.value,
     this.target,
     this.unit = 'g',
+    required this.accent,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    final pct = (target != null && target! > 0) ? (value / target!).clamp(0, 1.5) : null;
+    final pct = (target != null && target! > 0)
+        ? (value / target!).clamp(0, 1.5)
+        : null;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       decoration: BoxDecoration(
-        color: cs.onSurface.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(16),
+        color: accent.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label.toUpperCase(),
-              style: t.bodyMedium?.copyWith(
-                fontSize: 11,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-              )),
+          Row(
+            children: [
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(
+                  color: accent,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(label.toUpperCase(),
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 10,
+                    letterSpacing: 1.4,
+                    color: AppTheme.muted,
+                    fontWeight: FontWeight.w700,
+                  )),
+            ],
+          ),
           const SizedBox(height: 8),
           RichText(
             text: TextSpan(
-              style: t.displayMedium?.copyWith(fontSize: 28),
+              style: t.headlineMedium?.copyWith(
+                fontSize: 22,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
               children: [
                 TextSpan(text: value.toStringAsFixed(0)),
                 TextSpan(
-                  text: ' $unit',
-                  style: t.bodyMedium?.copyWith(fontSize: 12),
+                  text: target != null
+                      ? ' / ${target!.toStringAsFixed(0)} $unit'
+                      : ' $unit',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: AppTheme.muted,
+                  ),
                 ),
               ],
             ),
           ),
           if (pct != null) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             ClipRRect(
               borderRadius: BorderRadius.circular(99),
               child: LinearProgressIndicator(
                 value: pct.toDouble(),
-                minHeight: 4,
-                backgroundColor: cs.onSurface.withValues(alpha: 0.08),
+                minHeight: 5,
+                backgroundColor: accent.withValues(alpha: 0.12),
+                valueColor: AlwaysStoppedAnimation(accent),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'of ${target!.toStringAsFixed(0)} $unit',
-              style: t.bodyMedium?.copyWith(fontSize: 11),
             ),
           ],
         ],
@@ -80,18 +106,31 @@ class MacroRow extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-            child: MacroTile(
-                label: 'Protein',
-                value: macros.protein,
-                target: targets?.protein)),
+          child: MacroTile(
+            label: 'Protein',
+            value: macros.protein,
+            target: targets?.protein,
+            accent: AppTheme.greenDeep,
+          ),
+        ),
         const SizedBox(width: 8),
         Expanded(
-            child: MacroTile(
-                label: 'Carbs', value: macros.carbs, target: targets?.carbs)),
+          child: MacroTile(
+            label: 'Carbs',
+            value: macros.carbs,
+            target: targets?.carbs,
+            accent: AppTheme.green,
+          ),
+        ),
         const SizedBox(width: 8),
         Expanded(
-            child: MacroTile(
-                label: 'Fat', value: macros.fat, target: targets?.fat)),
+          child: MacroTile(
+            label: 'Fat',
+            value: macros.fat,
+            target: targets?.fat,
+            accent: const Color(0xFFE29B19),
+          ),
+        ),
       ],
     );
   }

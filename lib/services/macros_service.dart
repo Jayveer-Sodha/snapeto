@@ -134,21 +134,35 @@ class MacrosService {
     return _byKey[resolved];
   }
 
-  /// Compute macros for a recognised dish, scaling per-serving values.
+  /// Compute macros for a recognised dish.
+  ///
+  /// The MOST accurate path is when [gramsEstimate] is provided (Gemma always
+  /// returns one) AND the dish has `per100g` data — we scale per-gram and
+  /// then apply cooking modifiers (oil/ghee/preparation). This makes a 350g
+  /// portion of paneer curry yield 3.5× the per-100g macros, not "medium" ×
+  /// some heuristic factor.
+  ///
+  /// We fall back to the per-serving × portion-enum factor only when grams
+  /// are missing or the dish has no per100g data.
   Macros compute({
     required String dishKey,
     required PortionSize portion,
     required Preparation preparation,
     required OilLevel oilLevel,
     required bool hasGhee,
+    int? gramsEstimate,
   }) {
     final dish = lookup(dishKey);
     if (dish == null) return const Macros.zero();
-    final factor = (_portionMul[_portionName(portion)] ?? 1.0) *
-        (_prepMul[preparation.name] ?? 1.0) *
+    final modifierFactor = (_prepMul[preparation.name] ?? 1.0) *
         (_oilMul[oilLevel.name] ?? 1.0) *
         (_gheeMul[hasGhee ? 'yes' : 'no'] ?? 1.0);
-    return dish.perServing.scale(factor);
+    final hasPer100g = dish.per100g.kcal > 0;
+    if (gramsEstimate != null && gramsEstimate > 0 && hasPer100g) {
+      return dish.per100g.scale(gramsEstimate / 100.0 * modifierFactor);
+    }
+    final portionFactor = (_portionMul[_portionName(portion)] ?? 1.0);
+    return dish.perServing.scale(portionFactor * modifierFactor);
   }
 
   String _portionName(PortionSize p) {

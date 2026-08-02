@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Snapeto · Logo · Round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#00B888;--green-2:#06D49C;--green-deep:#02573F;--green-soft:#DEF6EC;--ink:#0A100C;--canvas:#F5F8F5;--surface:#FFF;--muted:#6B7368;--line:#E6EBE7}
+  *{box-sizing:border-box}
+  body{margin:0;padding:48px 24px 100px;background:var(--canvas);font-family:'Inter',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .hd{max-width:1100px;margin:0 auto 36px;text-align:center}
+  .hd h1{margin:0 0 8px;font-size:30px;letter-spacing:-0.8px;font-weight:800}
+  .hd p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .hd p code{font-family:inherit;background:var(--green-soft);color:var(--green-deep);padding:2px 8px;border-radius:6px;font-weight:600}
+
+  .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:24px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .card-head h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.5px}
+  .card-head .num{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;font-feature-settings:"tnum"}
+  .card .blurb{color:var(--muted);font-size:13px;line-height:1.6;margin:-12px 0 0}
+
+  /* Hero mark */
+  .hero{aspect-ratio:1.6/1;background:var(--green-soft);border-radius:22px;display:grid;place-items:center;overflow:hidden}
+  .hero.ink{background:var(--ink)}
+  .hero svg{width:160px;height:160px}
+
+  /* Wordmark */
+  .wordmark{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+  .wordmark svg{width:34px;height:34px;flex:none}
+  .wordmark .wt{font-size:22px;font-weight:800;letter-spacing:-0.7px;color:var(--ink)}
+  .wordmark .ws{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto;letter-spacing:.4px}
+
+  /* Background variants */
+  .variants{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .vbox{aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;position:relative}
+  .vbox svg{width:56px;height:56px}
+  .vbox span{position:absolute;left:8px;bottom:6px;font-size:9px;color:var(--muted);letter-spacing:.4px;font-weight:500;text-transform:uppercase}
+  .vbox.white{background:#fff;border:1px solid var(--line)}
+  .vbox.white span{color:var(--muted)}
+  .vbox.green{background:var(--green)}
+  .vbox.green span{color:rgba(255,255,255,.65)}
+  .vbox.ink{background:var(--ink)}
+  .vbox.ink span{color:rgba(255,255,255,.4)}
+  .vbox.soft{background:var(--green-soft)}
+  .vbox.soft span{color:var(--green-deep);opacity:.55}
+
+  /* App icon at real launcher size */
+  .launcher{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 0 4px;border-top:1px dashed var(--line)}
+  .launcher .li{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .launcher .li-icon{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .launcher .li-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+  .launcher .li-icon.green{background:var(--green)}
+  .launcher .li-icon.ink{background:var(--ink)}
+
+  .why{background:var(--green-soft);color:var(--green-deep);padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.55;font-weight:500}
+  .why b{font-weight:700}
+
+  .ft{max-width:900px;margin:54px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  .ft .recap{background:var(--green-soft);color:var(--green-deep);display:inline-block;padding:10px 16px;border-radius:99px;font-weight:600;font-size:12.5px;letter-spacing:.2px;margin-top:6px}
+
+  /* === Mark-specific styles === */
+
+  /* M1 — Watchful Plate (refined Pulse) */
+  .m1-wm{width:30px;height:30px}
+
+  /* M2 — Lens Plate */
+  /* (all done in SVG) */
+
+  /* M3 — Spark Halo */
+  /* (all done in SVG) */
+
+  /* M4 — Tilak */
+  .m4-mark{display:grid;place-items:center}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>Snapeto · Logo · Round 2</h1>
+  <p>You liked the <code>Pulse Plate</code> direction. Here are 4 more refined takes within that family — each builds on plate-as-concentric-rings, then adds a different soul: <b>watchful</b>, <b>lens-like</b>, <b>sparkly</b>, or <b>auspicious dot</b>. Reply 01–04 to ship one.</p>
+</div>
+
+<div class="grid">
+
+  <!-- ============ 01 — WATCHFUL PLATE ============ -->
+  <div class="card">
+    <div class="card-head"><h3>Watchful Plate</h3><span class="num">01</span></div>
+    <p class="blurb">A perfectly centred plate. Two concentric rings. One bright filled dot in the middle — like Apple Watch's Activity ring but for what's *on* the plate. The dot is the food. Quiet, confident, premium.</p>
+
+    <div class="hero">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="82" stroke="#02573F" stroke-width="4" opacity="0.16"/>
+        <circle cx="100" cy="100" r="60" stroke="#00B888" stroke-width="6" opacity="0.55"/>
+        <circle cx="100" cy="100" r="38" stroke="#00B888" stroke-width="6"/>
+        <circle cx="100" cy="100" r="20" fill="#00B888"/>
+      </svg>
+    </div>
+
+    <div class="wordmark">
+      <svg viewBox="0 0 60 60" class="m1-wm" fill="none">
+        <circle cx="30" cy="30" r="26" stroke="#00B888" stroke-width="3" opacity="0.4"/>
+        <circle cx="30" cy="30" r="18" stroke="#00B888" stroke-width="3"/>
+        <circle cx="30" cy="30" r="9" fill="#00B888"/>
+      </svg>
+      <span class="wt">Snapeto</span>
+      <span class="ws">— offline food tracker</span>
+    </div>
+
+    <div class="variants">
+      <div class="vbox white"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#0A100C" stroke-width="3" opacity=".25"/><circle cx="30" cy="30" r="17" stroke="#0A100C" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="#0A100C"/></svg><span>light</span></div>
+      <div class="vbox soft"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#02573F" stroke-width="3" opacity=".3"/><circle cx="30" cy="30" r="17" stroke="#02573F" stroke-width="3" opacity=".7"/><circle cx="30" cy="30" r="8" fill="#02573F"/></svg><span>soft</span></div>
+      <div class="vbox green"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#fff" stroke-width="3" opacity=".3"/><circle cx="30" cy="30" r="17" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="30" cy="30" r="8" fill="#fff"/></svg><span>brand</span></div>
+      <div class="vbox ink"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#00B888" stroke-width="3" opacity=".3"/><circle cx="30" cy="30" r="17" stroke="#00B888" stroke-width="3" opacity=".8"/><circle cx="30" cy="30" r="8" fill="#00B888"/></svg><span>dark</span></div>
+    </div>
+
+    <div class="launcher">
+      <div class="li"><div class="li-icon green"><svg width="32" height="32" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="22" stroke="#fff" stroke-width="3" opacity=".35"/><circle cx="30" cy="30" r="14" stroke="#fff" stroke-width="3" opacity=".85"/><circle cx="30" cy="30" r="7" fill="#fff"/></svg></div><span class="li-label">App icon</span></div>
+      <div class="li"><div class="li-icon ink"><svg width="32" height="32" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="22" stroke="#00B888" stroke-width="3" opacity=".35"/><circle cx="30" cy="30" r="14" stroke="#00B888" stroke-width="3" opacity=".85"/><circle cx="30" cy="30" r="7" fill="#00B888"/></svg></div><span class="li-label">Dark</span></div>
+    </div>
+
+    <div class="why"><b>Best if:</b> you want premium calm — Apple Health / Strava-Activity adjacent. Reads from 16px to 1024px equally well. Symbolises "your plate, fully seen."</div>
+  </div>
+
+  <!-- ============ 02 — LENS PLATE ============ -->
+  <div class="card">
+    <div class="card-head"><h3>Lens Plate</h3><span class="num">02</span></div>
+    <p class="blurb">Top-down view of a camera lens that doubles as a plate. Six aperture blades cradling a green core. Says "we look at your food" without a single fork or knife. Engineering-grade craft.</p>
+
+    <div class="hero">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="78" stroke="#02573F" stroke-width="3" opacity="0.18"/>
+        <g transform="translate(100 100)">
+          <!-- 6 aperture blades -->
+          <g fill="#00B888" opacity="0.9">
+            <path d="M 0 -56 L 30 -52 L 14 0 Z" transform="rotate(0)"/>
+            <path d="M 0 -56 L 30 -52 L 14 0 Z" transform="rotate(60)"/>
+            <path d="M 0 -56 L 30 -52 L 14 0 Z" transform="rotate(120)"/>
+            <path d="M 0 -56 L 30 -52 L 14 0 Z" transform="rotate(180)"/>
+            <path d="M 0 -56 L 30 -52 L 14 0 Z" transform="rotate(240)"/>
+            <path d="M 0 -56 L 30 -52 L 14 0 Z" transform="rotate(300)"/>
+          </g>
+          <circle r="22" fill="#02573F"/>
+          <circle r="6" fill="#06D49C"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wordmark">
+      <svg viewBox="0 0 60 60" fill="none">
+        <g transform="translate(30 30)">
+          <g fill="#00B888">
+            <path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/>
+            <path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/>
+            <path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/>
+            <path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/>
+            <path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/>
+            <path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/>
+          </g>
+          <circle r="9" fill="#02573F"/>
+        </g>
+      </svg>
+      <span class="wt">Snapeto</span>
+      <span class="ws">— offline food tracker</span>
+    </div>
+
+    <div class="variants">
+      <div class="vbox white"><svg viewBox="0 0 60 60" fill="none"><g transform="translate(30 30)"><g fill="#0A100C"><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/></g><circle r="9" fill="#00B888"/></g></svg><span>light</span></div>
+      <div class="vbox soft"><svg viewBox="0 0 60 60" fill="none"><g transform="translate(30 30)"><g fill="#02573F" opacity=".9"><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/></g><circle r="9" fill="#fff"/></g></svg><span>soft</span></div>
+      <div class="vbox green"><svg viewBox="0 0 60 60" fill="none"><g transform="translate(30 30)"><g fill="#fff" opacity=".9"><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/></g><circle r="8" fill="#02573F"/></g></svg><span>brand</span></div>
+      <div class="vbox ink"><svg viewBox="0 0 60 60" fill="none"><g transform="translate(30 30)"><g fill="#00B888"><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/></g><circle r="9" fill="#06D49C"/></g></svg><span>dark</span></div>
+    </div>
+
+    <div class="launcher">
+      <div class="li"><div class="li-icon green"><svg width="36" height="36" viewBox="0 0 60 60" fill="none"><g transform="translate(30 30)"><g fill="#fff" opacity=".9"><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/></g><circle r="8" fill="#02573F"/></g></svg></div><span class="li-label">App icon</span></div>
+      <div class="li"><div class="li-icon ink"><svg width="36" height="36" viewBox="0 0 60 60" fill="none"><g transform="translate(30 30)"><g fill="#00B888"><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(0)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(60)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(120)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(180)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(240)"/><path d="M 0 -22 L 12 -20 L 6 0 Z" transform="rotate(300)"/></g><circle r="9" fill="#06D49C"/></g></svg></div><span class="li-label">Dark</span></div>
+    </div>
+
+    <div class="why"><b>Best if:</b> you want technical-but-elegant. Reads as "camera-grade vision." Unique in the food-app category — nobody is using this. Most distinctive silhouette of the four.</div>
+  </div>
+
+  <!-- ============ 03 — SPARK HALO ============ -->
+  <div class="card">
+    <div class="card-head"><h3>Spark Halo</h3><span class="num">03</span></div>
+    <p class="blurb">Pulse Plate but the centre dot is a sparkle, not a circle. Says "intelligently seen" — like Apple's AI mark, but warm. Off-axis sparkle gives it personality without losing geometric calm.</p>
+
+    <div class="hero">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="82" stroke="#02573F" stroke-width="3" opacity="0.18"/>
+        <circle cx="100" cy="100" r="58" stroke="#00B888" stroke-width="5" opacity="0.5"/>
+        <circle cx="100" cy="100" r="36" stroke="#00B888" stroke-width="5"/>
+        <!-- 4-point sparkle -->
+        <path d="M 100 78 C 102 92 108 98 122 100 C 108 102 102 108 100 122 C 98 108 92 102 78 100 C 92 98 98 92 100 78 Z" fill="#00B888"/>
+      </svg>
+    </div>
+
+    <div class="wordmark">
+      <svg viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="25" stroke="#00B888" stroke-width="3" opacity="0.4"/>
+        <circle cx="30" cy="30" r="16" stroke="#00B888" stroke-width="3"/>
+        <path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#00B888"/>
+      </svg>
+      <span class="wt">Snapeto</span>
+      <span class="ws">— offline food tracker</span>
+    </div>
+
+    <div class="variants">
+      <div class="vbox white"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#0A100C" stroke-width="3" opacity=".25"/><circle cx="30" cy="30" r="16" stroke="#0A100C" stroke-width="3"/><path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#0A100C"/></svg><span>light</span></div>
+      <div class="vbox soft"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#02573F" stroke-width="3" opacity=".4"/><circle cx="30" cy="30" r="16" stroke="#02573F" stroke-width="3"/><path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#02573F"/></svg><span>soft</span></div>
+      <div class="vbox green"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#fff" stroke-width="3" opacity=".35"/><circle cx="30" cy="30" r="16" stroke="#fff" stroke-width="3" opacity=".85"/><path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#fff"/></svg><span>brand</span></div>
+      <div class="vbox ink"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="25" stroke="#00B888" stroke-width="3" opacity=".35"/><circle cx="30" cy="30" r="16" stroke="#00B888" stroke-width="3" opacity=".85"/><path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#00B888"/></svg><span>dark</span></div>
+    </div>
+
+    <div class="launcher">
+      <div class="li"><div class="li-icon green"><svg width="34" height="34" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="23" stroke="#fff" stroke-width="3" opacity=".35"/><circle cx="30" cy="30" r="14" stroke="#fff" stroke-width="3" opacity=".85"/><path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#fff"/></svg></div><span class="li-label">App icon</span></div>
+      <div class="li"><div class="li-icon ink"><svg width="34" height="34" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="23" stroke="#00B888" stroke-width="3" opacity=".35"/><circle cx="30" cy="30" r="14" stroke="#00B888" stroke-width="3" opacity=".85"/><path d="M 30 22 C 31 28 33 30 38 30 C 33 31 31 33 30 38 C 29 33 27 31 22 30 C 27 29 29 27 30 22 Z" fill="#00B888"/></svg></div><span class="li-label">Dark</span></div>
+    </div>
+
+    <div class="why"><b>Best if:</b> you want to say "AI" without yelling it. The sparkle is borrowed from Apple Intelligence visual language but warmer. Recognisably "smart food" at favicon size.</div>
+  </div>
+
+  <!-- ============ 04 — TILAK MARK ============ -->
+  <div class="card">
+    <div class="card-head"><h3>Tilak Mark</h3><span class="num">04</span></div>
+    <p class="blurb">One bold green dot. A single soft halo. Inspired by the tilak — the auspicious mark Indians wear on the forehead before meals, before journeys, before anything that matters. Minimalist to the bone. Quietly Indian.</p>
+
+    <div class="hero">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="70" fill="#00B888" opacity="0.12"/>
+        <circle cx="100" cy="100" r="50" fill="#00B888" opacity="0.22"/>
+        <circle cx="100" cy="100" r="34" fill="#00B888"/>
+      </svg>
+    </div>
+
+    <div class="wordmark">
+      <svg viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="22" fill="#00B888" opacity="0.14"/>
+        <circle cx="30" cy="30" r="14" fill="#00B888"/>
+      </svg>
+      <span class="wt">Snapeto</span>
+      <span class="ws">— offline food tracker</span>
+    </div>
+
+    <div class="variants">
+      <div class="vbox white"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="22" fill="#0A100C" opacity=".1"/><circle cx="30" cy="30" r="14" fill="#0A100C"/></svg><span>light</span></div>
+      <div class="vbox soft"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="22" fill="#02573F" opacity=".18"/><circle cx="30" cy="30" r="14" fill="#02573F"/></svg><span>soft</span></div>
+      <div class="vbox green"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="22" fill="#fff" opacity=".2"/><circle cx="30" cy="30" r="14" fill="#fff"/></svg><span>brand</span></div>
+      <div class="vbox ink"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="22" fill="#00B888" opacity=".18"/><circle cx="30" cy="30" r="14" fill="#00B888"/></svg><span>dark</span></div>
+    </div>
+
+    <div class="launcher">
+      <div class="li"><div class="li-icon green"><svg width="36" height="36" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#fff" opacity=".25"/><circle cx="30" cy="30" r="13" fill="#fff"/></svg></div><span class="li-label">App icon</span></div>
+      <div class="li"><div class="li-icon ink"><svg width="36" height="36" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#00B888" opacity=".22"/><circle cx="30" cy="30" r="13" fill="#00B888"/></svg></div><span class="li-label">Dark</span></div>
+    </div>
+
+    <div class="why"><b>Best if:</b> you want maximum confidence and minimum gimmickry. Carries Indian cultural weight without being stereotyped. Reads from 12px to billboard. The hardest to do well — and the most distinctive when it works.</div>
+  </div>
+
+</div>
+
+<p class="ft">
+  Reply with <strong>01 · Watchful Plate</strong>, <strong>02 · Lens Plate</strong>, <strong>03 · Spark Halo</strong>, or <strong>04 · Tilak Mark</strong>.<br>
+  Or tell me what's still off and I'll iterate.<br>
+  <span class="recap">My pick: <strong>02 · Lens Plate</strong> — most distinctive silhouette in the food category, hardest for competitors to copy.</span>
+</p>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Snapeto · Dashboard v2 · 2026 standard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#00B888;
+    --green-accent:#06D49C;
+    --green-soft:#DEF6EC;
+    --green-deep:#02573F;
+    --ink:#0A100C;
+    --ink-2:#1B2520;
+    --muted:#6B7368;
+    --line:#E6EBE7;
+    --canvas:#F5F8F5;
+    --surface:#FFFFFF;
+    --surface-2:#F3F7F2;
+    --warn:#E29B19;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:42px 24px 80px;background:var(--canvas);font-family:'Inter',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+
+  .stage{max-width:1280px;margin:0 auto}
+  .stage-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:32px;flex-wrap:wrap}
+  .stage-head h1{font-size:24px;letter-spacing:-0.5px;margin:0;font-weight:800}
+  .stage-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5;max-width:560px}
+
+  .reasoning{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px;font-size:12.5px;line-height:1.6;color:var(--ink-2);max-width:560px}
+  .reasoning b{color:var(--green-deep);font-weight:700}
+
+  /* Phone grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:48px;margin-top:24px}
+  .frame-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .frame-label{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+  .frame-label strong{color:var(--ink);font-weight:800;text-transform:none;letter-spacing:0;font-size:15px;margin-left:8px}
+
+  /* iPhone bezel */
+  .iphone{width:360px;height:780px;border-radius:54px;background:#0E1311;padding:11px;box-shadow:0 30px 100px rgba(11,30,22,.18),0 6px 16px rgba(0,0,0,.06)}
+  .iphone-inner{width:100%;height:100%;border-radius:44px;background:var(--canvas);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .island{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:108px;height:30px;background:#000;border-radius:20px;z-index:50}
+  .statusbar{height:48px;padding:16px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;font-weight:600;color:var(--ink);position:relative;z-index:40;flex:none}
+  .home-indicator{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:120px;height:4px;background:var(--ink);border-radius:99px;opacity:.85;z-index:60}
+
+  /* Body scrolls; nav is fixed below it (real Flutter behaviour) */
+  .screen{flex:1;overflow-y:auto;padding:6px 0 96px;display:flex;flex-direction:column;position:relative}
+  .screen::-webkit-scrollbar{display:none}
+
+  /* Page content (scrolling) */
+  .pad{padding:8px 20px 24px}
+
+  /* Top — greeting */
+  .top-row{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .top-row .greet-eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;font-weight:700;margin:0}
+  .top-row .greet-title{margin:2px 0 0;font-size:24px;font-weight:800;letter-spacing:-0.6px;line-height:1.05}
+  .top-row .greet-title em{font-style:normal;color:var(--muted)}
+  .top-row .grow{flex:1}
+  .top-row .pf-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-accent));display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:-.3px}
+
+  /* Streak/engagement chip row */
+  .chip-row{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:2px}
+  .chip-row::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-2);min-width:max-content}
+  .chip svg{width:14px;height:14px;flex:none}
+  .chip.flame{background:linear-gradient(135deg,#FFF3D5,#FFEAB0);border-color:#FFE3A1;color:#7B4F00}
+  .chip.action{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* Today combined card — the HERO */
+  .today-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 8px 24px rgba(11,30,22,.04);display:flex;gap:18px;align-items:center;margin-bottom:16px}
+
+  .ring{width:124px;height:124px;flex:none;position:relative;display:grid;place-items:center}
+  .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .ring .center{position:relative;z-index:2;text-align:center}
+  .ring .center .v{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1;font-feature-settings:"tnum"}
+  .ring .center .v small{font-size:14px;color:var(--muted);font-weight:600;margin-left:2px;letter-spacing:0}
+  .ring .center .l{font-size:9px;letter-spacing:1.4px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:2px}
+
+  .macro-strip{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .macro-strip .label{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .macro-row{display:flex;flex-direction:column;gap:8px}
+  .macro-bar{display:flex;align-items:center;gap:10px;font-size:12px;font-feature-settings:"tnum"}
+  .macro-bar .dot{width:6px;height:6px;border-radius:99px;flex:none}
+  .macro-bar .name{font-weight:600;color:var(--ink);width:54px;flex:none}
+  .macro-bar .bar{flex:1;height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+  .macro-bar .bar i{display:block;height:100%;border-radius:99px}
+  .macro-bar .val{font-weight:700;color:var(--ink-2);min-width:50px;text-align:right;font-size:11.5px}
+  .macro-bar.protein .dot,.macro-bar.protein .bar i{background:var(--green-deep)}
+  .macro-bar.carbs .dot,.macro-bar.carbs .bar i{background:var(--green)}
+  .macro-bar.fat .dot,.macro-bar.fat .bar i{background:#E29B19}
+
+  /* Trend mini strip */
+  .trend{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:22px}
+  .trend .icon{width:30px;height:30px;border-radius:10px;background:var(--green-soft);display:grid;place-items:center;color:var(--green-deep);flex:none}
+  .trend .text{flex:1;min-width:0}
+  .trend .text .line1{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .trend .text .line2{font-size:11px;color:var(--muted);margin-top:1px}
+  .trend .spark{height:24px;display:flex;align-items:flex-end;gap:2px;width:78px}
+  .trend .spark i{flex:1;background:var(--green);border-radius:2px;opacity:.55}
+  .trend .spark i.today{opacity:1}
+
+  /* Section heading */
+  .section-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
+  .section-h h2{margin:0;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .section-h .side{font-size:11px;color:var(--muted)}
+
+  /* Meal timeline grouped by slot */
+  .slot{margin-bottom:18px}
+  .slot-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .slot-head .clock{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+  .slot-head h3{margin:0;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.1px}
+  .slot-head .sum{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-2);font-feature-settings:"tnum"}
+  .meal-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .meal-card .thumb{width:40px;height:40px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;color:var(--green-deep);font-size:18px;flex:none}
+  .meal-card .body{flex:1;min-width:0}
+  .meal-card .body .name{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meal-card .body .meta{font-size:11px;color:var(--muted);margin-top:2px}
+  .meal-card .kcal{font-size:13px;font-weight:700;color:var(--ink-2);font-feature-settings:"tnum";white-space:nowrap}
+
+  .empty-slot{background:transparent;border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;font-weight:500}
+  .empty-slot .plus{width:24px;height:24px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+
+  /* === BOTTOM NAV — fixed at the bottom inside the phone, not scrolling === */
+  .nav{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 8px 28px;display:flex;align-items:flex-end;justify-content:space-around;gap:0}
+  .nav-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;position:relative;cursor:pointer}
+  .nav-cell .indicator{position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--green);border-radius:99px;transition:.2s}
+  .nav-cell.active .indicator{width:20px}
+  .nav-cell svg{width:22px;height:22px;color:var(--muted);transition:.2s}
+  .nav-cell.active svg{color:var(--green)}
+  .nav-cell span{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.1px;transition:.2s}
+  .nav-cell.active span{color:var(--green);font-weight:800}
+  .nav-fab{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--green-accent));display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,184,136,.32);transform:translateY(-12px)}
+  .nav-fab svg{width:22px;height:22px;color:#fff}
+
+  /* === Variant B: dark-themed nav for comparison === */
+  .nav-b{background:#0F1411;border-top:none;padding:10px 6px 28px}
+  .nav-b .nav-cell svg{color:rgba(255,255,255,.5)}
+  .nav-b .nav-cell.active svg{color:#fff}
+  .nav-b .nav-cell span{color:rgba(255,255,255,.5)}
+  .nav-b .nav-cell.active span{color:#fff;font-weight:800}
+  .nav-b .nav-cell.active .indicator{background:var(--green-accent)}
+  .nav-b .nav-fab{transform:translateY(-14px)}
+
+  /* === Footer === */
+  .ft{max-width:900px;margin:50px auto 0;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .ft .pick{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:12.5px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <h1>Dashboard · Round 2 · Research-led</h1>
+      <p>Synthesis of 10+ modern food/health trackers (Cal AI · Apple Health · Lifesum · MFP · Yuka · Cronometer · Lose-It · Foodvisor · Macros · NutriCheck). Two nav variants for comparison.</p>
+    </div>
+    <div class="reasoning">
+      <b>Why this design:</b> the 2026 standard is bento + ring + grouped meal story + restrained nav. The current screen scatters 4 cards of equal weight — we consolidate. The "kcal hero + 3 macro tiles" is replaced by one combined ring-and-strip card. Meals are grouped by meal slot (breakfast/lunch/snack/dinner) so the day's structure is visible at a glance. Trend shrinks to a 1-line strip with inline sparkline.
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- A — LIGHT NAV (Apple Health / Cal AI style) -->
+    <div class="frame-wrap">
+      <div class="frame-label">A <strong>Light nav · recommended</strong></div>
+      <div class="iphone"><div class="iphone-inner">
+        <div class="island"></div>
+        <div class="statusbar"><span>9:41</span><span>5G · 81%</span></div>
+        <div class="screen">
+          <div class="pad">
+            <div class="top-row">
+              <div>
+                <p class="greet-eyebrow">Sat · 16 May</p>
+                <h1 class="greet-title">Hi, <em>Jayveer</em></h1>
+              </div>
+              <div class="grow"></div>
+              <div class="pf-av">JS</div>
+            </div>
+
+            <div class="chip-row">
+              <div class="chip flame">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1.5 4 4 5 4 9a4 4 0 11-8 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3-1-5 0-8z"/></svg>
+                4-day streak
+              </div>
+              <div class="chip action">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 4l-9 9-3-3"/></svg>
+                Ask Dr. Snapeto
+              </div>
+            </div>
+
+            <div class="today-card">
+              <div class="ring">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#F3F7F2" stroke-width="8"/>
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#00B888" stroke-width="8" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="227"/>
+                </svg>
+                <div class="center">
+                  <div class="v">541<small>/3,061</small></div>
+                  <div class="l">Kcal · 18%</div>
+                </div>
+              </div>
+              <div class="macro-strip">
+                <div class="label">Today's macros</div>
+                <div class="macro-row">
+                  <div class="macro-bar protein">
+                    <span class="dot"></span><span class="name">Protein</span>
+                    <span class="bar"><i style="width:10%"></i></span>
+                    <span class="val">20 / 191g</span>
+                  </div>
+                  <div class="macro-bar carbs">
+                    <span class="dot"></span><span class="name">Carbs</span>
+                    <span class="bar"><i style="width:19%"></i></span>
+                    <span class="val">71 / 383g</span>
+                  </div>
+                  <div class="macro-bar fat">
+                    <span class="dot"></span><span class="name">Fat</span>
+                    <span class="bar"><i style="width:22%"></i></span>
+                    <span class="val">19 / 85g</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trend">
+              <div class="icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 17l6-6 4 4 8-8"/></svg>
+              </div>
+              <div class="text">
+                <div class="line1">Last 7 days · avg 1,103 kcal</div>
+                <div class="line2">↓ 14% vs previous week</div>
+              </div>
+              <div class="spark">
+                <i style="height:42%"></i><i style="height:54%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:0%"></i><i style="height:62%"></i><i class="today" style="height:34%"></i>
+              </div>
+            </div>
+
+            <div class="section-h">
+              <h2>Meals today</h2>
+              <span class="side">2 meals · 541 kcal</span>
+            </div>
+
+            <div class="slot">
+              <div class="slot-head"><span class="clock">8:36 AM</span><h3>Breakfast</h3><span class="sum">218 kcal</span></div>
+              <div class="meal-card">
+                <div class="thumb">🍛</div>
+                <div class="body">
+                  <div class="name">Idli, Sambar, Hot tea</div>
+                  <div class="meta">3 dishes · home</div>
+                </div>
+                <div class="kcal">218</div>
+              </div>
+            </div>
+
+            <div class="slot">
+              <div class="slot-head"><span class="clock">1:05 PM</span><h3>Lunch</h3><span class="sum">323 kcal</span></div>
+              <div class="meal-card">
+                <div class="thumb">🥘</div>
+                <div class="body">
+                  <div class="name">Chickpeas curry, Chapati, Cucumber raita</div>
+                  <div class="meta">3 dishes · home</div>
+                </div>
+                <div class="kcal">323</div>
+              </div>
+            </div>
+
+            <div class="slot">
+              <div class="slot-head"><span class="clock">Snack</span><h3 style="color:var(--muted);font-weight:500">Afternoon</h3></div>
+              <div class="empty-slot">
+                <div class="plus">+</div>
+                Log a snack
+              </div>
+            </div>
+
+            <div class="slot">
+              <div class="slot-head"><span class="clock">Dinner</span><h3 style="color:var(--muted);font-weight:500">Evening</h3></div>
+              <div class="empty-slot">
+                <div class="plus">+</div>
+                Snap your dinner
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom nav A -->
+          <div class="nav">
+            <div class="nav-cell active">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v9h-5v-6h-4v6H5v-9H3z"/></svg>
+              <span>Today</span>
+            </div>
+            <div class="nav-cell">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+              <span>History</span>
+            </div>
+            <div class="nav-cell">
+              <div class="nav-fab">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4l1.5 2H15l1.5-2H20a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h5z"/><circle cx="12" cy="13" r="4" fill="#fff"/></svg>
+              </div>
+            </div>
+            <div class="nav-cell">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg>
+              <span>Insights</span>
+            </div>
+            <div class="nav-cell">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 11-15-3l-2 5 5-2a8 8 0 0012 0z"/></svg>
+              <span>Chat</span>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+    </div>
+
+    <!-- B — DARK NAV variant (Linear / Strava style) -->
+    <div class="frame-wrap">
+      <div class="frame-label">B <strong>Dark nav variant</strong></div>
+      <div class="iphone"><div class="iphone-inner">
+        <div class="island"></div>
+        <div class="statusbar"><span>9:41</span><span>5G · 81%</span></div>
+        <div class="screen">
+          <div class="pad">
+            <!-- Same dashboard content as A -->
+            <div class="top-row">
+              <div>
+                <p class="greet-eyebrow">Sat · 16 May</p>
+                <h1 class="greet-title">Hi, <em>Jayveer</em></h1>
+              </div>
+              <div class="grow"></div>
+              <div class="pf-av">JS</div>
+            </div>
+            <div class="chip-row">
+              <div class="chip flame">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1.5 4 4 5 4 9a4 4 0 11-8 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3-1-5 0-8z"/></svg>
+                4-day streak
+              </div>
+              <div class="chip action">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 4l-9 9-3-3"/></svg>
+                Ask Dr. Snapeto
+              </div>
+            </div>
+            <div class="today-card">
+              <div class="ring">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#F3F7F2" stroke-width="8"/>
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#00B888" stroke-width="8" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="227"/>
+                </svg>
+                <div class="center">
+                  <div class="v">541<small>/3,061</small></div>
+                  <div class="l">Kcal · 18%</div>
+                </div>
+              </div>
+              <div class="macro-strip">
+                <div class="label">Today's macros</div>
+                <div class="macro-row">
+                  <div class="macro-bar protein"><span class="dot"></span><span class="name">Protein</span><span class="bar"><i style="width:10%"></i></span><span class="val">20 / 191g</span></div>
+                  <div class="macro-bar carbs"><span class="dot"></span><span class="name">Carbs</span><span class="bar"><i style="width:19%"></i></span><span class="val">71 / 383g</span></div>
+                  <div class="macro-bar fat"><span class="dot"></span><span class="name">Fat</span><span class="bar"><i style="width:22%"></i></span><span class="val">19 / 85g</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="trend">
+              <div class="icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 17l6-6 4 4 8-8"/></svg>
+              </div>
+              <div class="text">
+                <div class="line1">Last 7 days · avg 1,103 kcal</div>
+                <div class="line2">↓ 14% vs previous week</div>
+              </div>
+              <div class="spark">
+                <i style="height:42%"></i><i style="height:54%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:0%"></i><i style="height:62%"></i><i class="today" style="height:34%"></i>
+              </div>
+            </div>
+            <div class="section-h"><h2>Meals today</h2><span class="side">2 meals · 541 kcal</span></div>
+            <div class="slot">
+              <div class="slot-head"><span class="clock">8:36 AM</span><h3>Breakfast</h3><span class="sum">218 kcal</span></div>
+              <div class="meal-card"><div class="thumb">🍛</div><div class="body"><div class="name">Idli, Sambar, Hot tea</div><div class="meta">3 dishes · home</div></div><div class="kcal">218</div></div>
+            </div>
+            <div class="slot">
+              <div class="slot-head"><span class="clock">1:05 PM</span><h3>Lunch</h3><span class="sum">323 kcal</span></div>
+              <div class="meal-card"><div class="thumb">🥘</div><div class="body"><div class="name">Chickpeas curry, Chapati, Raita</div><div class="meta">3 dishes · home</div></div><div class="kcal">323</div></div>
+            </div>
+          </div>
+
+          <!-- Bottom nav B (dark) -->
+          <div class="nav nav-b">
+            <div class="nav-cell active">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v9h-5v-6h-4v6H5v-9H3z"/></svg>
+              <span>Today</span>
+            </div>
+            <div class="nav-cell">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+              <span>History</span>
+            </div>
+            <div class="nav-cell">
+              <div class="nav-fab">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4l1.5 2H15l1.5-2H20a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h5z"/><circle cx="12" cy="13" r="4" fill="#fff"/></svg>
+              </div>
+            </div>
+            <div class="nav-cell">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg>
+              <span>Insights</span>
+            </div>
+            <div class="nav-cell">
+              <span class="indicator"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 11-15-3l-2 5 5-2a8 8 0 0012 0z"/></svg>
+              <span>Chat</span>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+    </div>
+
+  </div>
+
+</div>
+
+<p class="ft">
+  Two nav variants. Same dashboard.<br>
+  <strong>A · Light nav</strong>: matches Apple Health, Cal AI, MFP — health-app norm, low stimulus.<br>
+  <strong>B · Dark nav</strong>: Linear / Strava style, premium, contrasts the white content area.<br>
+  My recommendation is <strong>A</strong> for category fit. Reply <strong>A</strong> or <strong>B</strong> (or call out specific tweaks) and I implement.
+  <br><span class="pick">My pick: A · Light nav</span>
+</p>
+
+</body>
+</html>

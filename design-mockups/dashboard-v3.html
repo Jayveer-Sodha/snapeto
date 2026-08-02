@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Snapeto · Dashboard v3 — Plate Grid</title>
+<link rel="stylesheet" href="_shared.css" />
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 40px 0; }
+
+  /* === v3 Plate Grid =========================================== */
+  .v3-content { padding-bottom: 90px; background: var(--bg); }
+
+  .v3-top {
+    padding: 14px 20px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .v3-top .h1 { font-size: 26px; }
+  .v3-top .date { font: 500 13px/1 'Inter'; color: var(--muted); margin-top: 4px; }
+
+  /* Streamlined kcal pill on top */
+  .kcal-bar {
+    margin: 10px 16px 4px;
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 16px 12px 14px;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+  }
+  .kcal-bar .progress {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green-accent) 0% 71%, rgba(255,255,255,0.15) 71% 100%);
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .kcal-bar .progress::after {
+    content: ""; position: absolute; inset: 4px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
+  .kcal-bar .progress span {
+    position: relative; z-index: 1;
+    font: 700 11px/1 'Inter'; color: #fff;
+  }
+  .kcal-bar .now {
+    font: 800 22px/1 'Inter'; letter-spacing: -0.6px;
+  }
+  .kcal-bar .now small { font: 500 12px/1 'Inter'; color: rgba(255,255,255,0.65); font-weight: 500; margin-left: 4px; }
+  .kcal-bar .sub { font: 500 11.5px/1.3 'Inter'; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .kcal-bar .badge {
+    background: var(--green-accent);
+    color: var(--green-deep);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font: 700 11px/1 'Inter';
+    letter-spacing: -0.1px;
+  }
+
+  /* Section block */
+  .v3-section { margin-top: 22px; }
+  .v3-section-head {
+    padding: 0 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .v3-section-head .title {
+    font: 800 19px/1 'Inter';
+    letter-spacing: -0.4px;
+    color: var(--ink);
+  }
+  .v3-section-head .right {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .v3-section-head .kcal {
+    font: 600 12.5px/1 'Inter';
+    color: var(--muted);
+  }
+  .v3-section-head .add {
+    width: 30px; height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--green-deep);
+    font: 700 17px/0.9 'Inter';
+    display: grid; place-items: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* Plate scroller */
+  .plate-strip {
+    display: flex;
+    gap: 10px;
+    padding: 4px 20px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .plate-strip::-webkit-scrollbar { display: none; }
+
+  .plate {
+    flex: 0 0 144px;
+    height: 192px;
+    background: #ddd center/cover no-repeat;
+    border-radius: 22px;
+    position: relative;
+    scroll-snap-align: start;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(10,16,12,0.08);
+  }
+  .plate::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.72) 100%);
+  }
+  .plate .info {
+    position: absolute;
+    left: 12px; right: 36px; bottom: 10px;
+    z-index: 2;
+    color: #fff;
+  }
+  .plate .name {
+    font: 700 13.5px/1.2 'Inter';
+    letter-spacing: -0.2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .plate .meta {
+    font: 600 11px/1 'Inter';
+    color: rgba(255,255,255,0.85);
+    margin-top: 5px;
+    display: flex; gap: 4px; align-items: center;
+  }
+  .plate .meta .dot {
+    width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.7);
+  }
+  .plate .menu {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 26px; height: 26px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    border: none;
+    color: #fff;
+    font: 700 16px/0.5 'Inter';
+    letter-spacing: 2px;
+    padding-bottom: 4px;
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  /* Empty plate */
+  .plate-empty {
+    flex: 0 0 144px;
+    height: 192px;
+    border-radius: 22px;
+    background: var(--surface-2);
+    border: 1.5px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .plate-empty .plus {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green-deep);
+    display: grid; place-items: center;
+    font: 800 22px/1 'Inter';
+  }
+  .plate-empty .msg {
+    font: 600 12px/1 'Inter';
+    color: var(--muted);
+  }
+
+  /* Add tile inline at strip end */
+  .plate-add {
+    flex: 0 0 96px;
+    height: 192px;
+    border-radius: 22px;
+    background: var(--surface-2);
+    border: 1.5px dashed var(--line);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--green-deep);
+  }
+  .plate-add .plus-sm {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    display: grid; place-items: center;
+    font: 800 19px/1 'Inter';
+  }
+
+  /* Tab bar */
+  .tabbar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 76px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr 96px 1fr 1fr;
+    align-items: center;
+    padding-bottom: 12px;
+  }
+  .tabbar .tab {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    color: var(--muted);
+    font: 600 10px/1 'Inter';
+    cursor: pointer;
+  }
+  .tabbar .tab.active { color: var(--green); }
+  .fab {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    margin: 0 auto;
+    background: var(--green);
+    color: #fff;
+    display: grid; place-items: center;
+    box-shadow: 0 10px 24px rgba(0,184,136,0.4);
+    font: 800 28px/1 'Inter';
+    cursor: pointer;
+    border: 4px solid #fff;
+    transform: translateY(-12px);
+  }
+
+  .menu-popover {
+    position: absolute;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 6px;
+    z-index: 40;
+    min-width: 130px;
+    display: none;
+  }
+  .menu-popover.open { display: block; }
+  .menu-popover button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 9px 12px;
+    text-align: left;
+    font: 500 13.5px/1 'Inter';
+    color: var(--danger);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .menu-popover button:hover { background: var(--surface-2); }
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="phone-screen">
+    <div class="dynamic-island"></div>
+    <div class="status-bar">
+      <div>9:41</div>
+      <div class="icons">
+        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
+        <div class="wifi"></div>
+        <div class="battery"><div class="battery-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="screen-content v3-content">
+      <div class="v3-top">
+        <div>
+          <h1 class="h1">Plates</h1>
+          <div class="date">Saturday, 17 May</div>
+        </div>
+        <button class="btn-ghost" aria-label="Profile" style="width:38px;height:38px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </button>
+      </div>
+
+      <div class="kcal-bar">
+        <div class="progress"><span>71%</span></div>
+        <div>
+          <div class="now">1,420<small>/ 2,000 kcal</small></div>
+          <div class="sub">P 62 · C 184 · F 48 g</div>
+        </div>
+        <div class="badge">On track</div>
+      </div>
+
+      <!-- BREAKFAST -->
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <div class="title">Breakfast</div>
+          <div class="right">
+            <div class="kcal">320 kcal</div>
+            <button class="add" data-add="breakfast">+</button>
+          </div>
+        </div>
+        <div class="plate-strip">
+          <div class="plate" data-meal="p1">
+            <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=600&q=80&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+            <button class="menu" data-menu="p1">⋯</button>
+            <div class="info">
+              <div class="name">Idli with coconut chutney</div>
+              <div class="meta">220 kcal <span class="dot"></span> 8:12 AM</div>
+            </div>
+          </div>
+          <div class="plate" data-meal="p2">
+            <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+            <button class="menu" data-menu="p2">⋯</button>
+            <div class="info">
+              <div class="name">Masala chai</div>
+              <div class="meta">100 kcal <span class="dot"></span> 8:14 AM</div>
+            </div>
+          </div>
+          <div class="plate-add" data-add="breakfast-end"><div class="plus-sm">+</div></div>
+        </div>
+      </div>
+
+      <!-- LUNCH -->
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <div class="title">Lunch</div>
+          <div class="right">
+            <div class="kcal">680 kcal</div>
+            <button class="add" data-add="lunch">+</button>
+          </div>
+        </div>
+        <div class="plate-strip">
+          <div class="plate" data-meal="p3">
+            <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+            <button class="menu" data-menu="p3">⋯</button>
+            <div class="info">
+              <div class="name">Veg thali · roti, dal, sabzi</div>
+              <div class="meta">560 kcal <span class="dot"></span> 1:30 PM</div>
+            </div>
+          </div>
+          <div class="plate" data-meal="p4">
+            <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+            <button class="menu" data-menu="p4">⋯</button>
+            <div class="info">
+              <div class="name">Buttermilk</div>
+              <div class="meta">120 kcal <span class="dot"></span> 2:05 PM</div>
+            </div>
+          </div>
+          <div class="plate-add" data-add="lunch-end"><div class="plus-sm">+</div></div>
+        </div>
+      </div>
+
+      <!-- SNACKS -->
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <div class="title">Snacks</div>
+          <div class="right">
+            <div class="kcal">200 kcal</div>
+            <button class="add" data-add="snacks">+</button>
+          </div>
+        </div>
+        <div class="plate-strip">
+          <div class="plate" data-meal="p5">
+            <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+            <button class="menu" data-menu="p5">⋯</button>
+            <div class="info">
+              <div class="name">Samosa</div>
+              <div class="meta">200 kcal <span class="dot"></span> 5:20 PM</div>
+            </div>
+          </div>
+          <div class="plate-add" data-add="snacks-end"><div class="plus-sm">+</div></div>
+        </div>
+      </div>
+
+      <!-- DINNER (empty) -->
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <div class="title">Dinner</div>
+          <div class="right">
+            <div class="kcal">0 kcal</div>
+            <button class="add" data-add="dinner">+</button>
+          </div>
+        </div>
+        <div class="plate-strip">
+          <div class="plate-empty" data-add="dinner-empty">
+            <div class="plus">+</div>
+            <div class="msg">No dinner yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOM -->
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <div class="title">Post-workout</div>
+          <div class="right">
+            <div class="kcal">220 kcal</div>
+            <button class="add" data-add="post-workout">+</button>
+          </div>
+        </div>
+        <div class="plate-strip">
+          <div class="plate" data-meal="p6">
+            <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+            <button class="menu" data-menu="p6">⋯</button>
+            <div class="info">
+              <div class="name">Paneer bhurji</div>
+              <div class="meta">220 kcal <span class="dot"></span> 7:45 PM</div>
+            </div>
+          </div>
+          <div class="plate-add" data-add="post-workout-end"><div class="plus-sm">+</div></div>
+        </div>
+      </div>
+
+    </div><!-- /.screen-content -->
+
+    <!-- Tab bar -->
+    <div class="tabbar">
+      <div class="tab active">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+        </div>
+        Today
+      </div>
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        </div>
+        History
+      </div>
+      <button class="fab" id="fab" aria-label="Snap a meal">+</button>
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+        </div>
+        Insights
+      </div>
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </div>
+        Profile
+      </div>
+    </div>
+
+    <div class="menu-popover" id="menuPopover">
+      <button id="menuDelete">Remove</button>
+    </div>
+
+    <div class="modal-backdrop" id="deleteModal">
+      <div class="modal">
+        <h3>Remove this meal?</h3>
+        <p>This will permanently delete the entry from today’s log.</p>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="cancelDelete">Cancel</button>
+          <button class="btn-destructive" id="confirmDelete">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-indicator"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // bg image error fallback
+  document.querySelectorAll('.plate > div[style*="background-image"]').forEach(el => {
+    const m = el.style.backgroundImage.match(/url\(["']?([^"')]+)/);
+    if (!m) return;
+    const t = new Image();
+    t.onerror = () => { el.style.backgroundImage = "url('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80&auto=format&fit=crop')"; };
+    t.src = m[1];
+  });
+
+  let pending = null;
+  const pop = document.getElementById('menuPopover');
+  const md  = document.getElementById('deleteModal');
+
+  document.querySelectorAll('[data-menu]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      pending = btn.dataset.menu;
+      const r = btn.getBoundingClientRect();
+      const pr = document.getElementById('phone').getBoundingClientRect();
+      pop.style.top  = (r.bottom - pr.top - 4) + 'px';
+      pop.style.left = (r.left   - pr.left - 100) + 'px';
+      pop.classList.add('open');
+    });
+  });
+  document.addEventListener('click', () => pop.classList.remove('open'));
+  document.getElementById('menuDelete').addEventListener('click', e => {
+    e.stopPropagation(); pop.classList.remove('open'); md.classList.add('open');
+  });
+  document.getElementById('cancelDelete').addEventListener('click', () => { md.classList.remove('open'); pending = null; });
+  document.getElementById('confirmDelete').addEventListener('click', () => {
+    if (pending) {
+      const e = document.querySelector(`[data-meal="${pending}"]`);
+      if (e) e.remove();
+    }
+    md.classList.remove('open'); pending = null;
+  });
+
+  document.getElementById('fab').addEventListener('click', () => { window.location.href = 'camera.html'; });
+
+  document.querySelectorAll('[data-add]').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      b.style.transform = 'scale(0.95)';
+      setTimeout(() => b.style.transform = '', 120);
+    });
+  });
+})();
+</script>
+</body>
+</html>

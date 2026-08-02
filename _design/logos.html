@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Snapeto · Logo Directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#00B888;--green-deep:#02573F;--ink:#0A100C;--canvas:#F5F8F5;--surface:#FFF;--muted:#6B7368;--line:#E6EBE7;--green-soft:#DEF6EC}
+  *{box-sizing:border-box}
+  body{margin:0;padding:48px 24px 80px;background:var(--canvas);font-family:'Inter',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:-0.5px;font-weight:700;text-align:center}
+  .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:48px}
+
+  .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:#fff;border-radius:24px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px}
+  .card h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-0.3px}
+  .card .desc{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0}
+  .card .pick{margin-top:auto;background:var(--green-soft);color:var(--green-deep);text-align:center;padding:10px;border-radius:14px;font-weight:600;font-size:13px;letter-spacing:.2px}
+
+  .hero-mark{height:200px;background:var(--green-soft);border-radius:18px;display:grid;place-items:center}
+  .row{display:flex;gap:12px;align-items:center}
+  .row .mark-bg{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--ink)}
+  .row .mark-bg.green{background:var(--green)}
+  .row .mark-bg.white{background:#fff;border:1px solid var(--line)}
+  .row .mark-bg.dark{background:#0B0F0D}
+  .row label{font-size:11px;color:var(--muted);letter-spacing:.4px}
+
+  /* Logo 1 — Aperture plate */
+  .l1 svg{width:120px;height:120px}
+  .l1-small svg{width:36px;height:36px}
+
+  /* Logo 2 — Bite-mark S */
+  .l2{font-family:'Inter';font-weight:900;font-size:140px;color:var(--green);letter-spacing:-6px;line-height:1;position:relative;display:inline-block}
+  .l2::after{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:var(--green-soft);right:-2px;bottom:18px}
+  .l2-small{font-size:32px;color:#fff;line-height:1;position:relative;font-weight:900;letter-spacing:-1px}
+  .l2-small::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--green);right:-1px;bottom:4px}
+  .l2-small.dark::after{background:var(--green-deep)}
+
+  /* Logo 3 — Pulse plate */
+  .l3 svg{width:120px;height:120px}
+  .l3-small svg{width:36px;height:36px}
+
+  /* App icon previews */
+  .icons{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+  .icon{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .icon .ipx{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+  .icon .ipx.green{background:var(--green)}
+  .icon .ipx.ink{background:var(--ink)}
+  .icon .ipx.white{background:#fff;border:1px solid var(--line)}
+  .icon span{font-size:9px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+
+  .ft{max-width:900px;margin:42px auto 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<h1>Snapeto · Logo Directions</h1>
+<p class="sub">3 concepts · pick one (or say which to refine)</p>
+
+<div class="grid">
+
+  <!-- 1 — Aperture plate -->
+  <div class="card">
+    <h3>01 · Aperture plate</h3>
+    <p class="desc">Camera viewfinder framing a plate. Reads as "take a photo of your food." Geometric, calm, scales perfectly to favicons.</p>
+    <div class="hero-mark">
+      <div class="l1">
+        <svg viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="46" stroke="#00B888" stroke-width="8"/>
+          <rect x="38" y="38" width="44" height="44" rx="10" stroke="#00B888" stroke-width="8" fill="#00B888"/>
+          <circle cx="60" cy="60" r="9" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </div>
+    <div class="icons">
+      <div class="icon"><div class="ipx green"><div class="l1-small"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="46" stroke="#fff" stroke-width="10"/><rect x="38" y="38" width="44" height="44" rx="10" stroke="#fff" stroke-width="10" fill="#fff"/><circle cx="60" cy="60" r="9" fill="#00B888"/></svg></div></div><span>icon</span></div>
+      <div class="icon"><div class="ipx ink"><div class="l1-small"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="46" stroke="#00B888" stroke-width="10"/><rect x="38" y="38" width="44" height="44" rx="10" stroke="#00B888" stroke-width="10" fill="#00B888"/><circle cx="60" cy="60" r="9" fill="#0A100C"/></svg></div></div><span>dark</span></div>
+      <div class="icon"><div class="ipx white"><div class="l1-small"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="46" stroke="#0A100C" stroke-width="10"/><rect x="38" y="38" width="44" height="44" rx="10" stroke="#0A100C" stroke-width="10" fill="#0A100C"/><circle cx="60" cy="60" r="9" fill="#FFFFFF"/></svg></div></div><span>light</span></div>
+    </div>
+    <div class="pick">Best if: you want geometric / abstract / system-feel</div>
+  </div>
+
+  <!-- 2 — Bite S -->
+  <div class="card">
+    <h3>02 · Bite S</h3>
+    <p class="desc">A confident wordmark S with a bite taken out — instantly food-coded and memorable. Playful but not childish. Works as monogram + favicon.</p>
+    <div class="hero-mark">
+      <div class="l2">S</div>
+    </div>
+    <div class="icons">
+      <div class="icon"><div class="ipx green"><span class="l2-small">S</span></div><span>icon</span></div>
+      <div class="icon"><div class="ipx ink"><span class="l2-small dark">S</span></div><span>dark</span></div>
+      <div class="icon"><div class="ipx white"><span class="l2-small" style="color:#0A100C">S</span></div><span>light</span></div>
+    </div>
+    <div class="pick">Best if: you want a friendly mascot / cafe-style brand</div>
+  </div>
+
+  <!-- 3 — Pulse plate -->
+  <div class="card">
+    <h3>03 · Pulse plate</h3>
+    <p class="desc">Top-down plate as concentric circles with a tiny AI sparkle. Calm, health-tech, Apple Health adjacent. Reads as "your plate, intelligently."</p>
+    <div class="hero-mark">
+      <div class="l3">
+        <svg viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="48" stroke="#00B888" stroke-width="4" opacity=".25"/>
+          <circle cx="60" cy="60" r="34" stroke="#00B888" stroke-width="4" opacity=".5"/>
+          <circle cx="60" cy="60" r="20" fill="#00B888"/>
+          <path d="M88 32 L 91 38 L 97 38 L 92 42 L 94 48 L 88 45 L 82 48 L 84 42 L 79 38 L 85 38 Z" fill="#00B888"/>
+        </svg>
+      </div>
+    </div>
+    <div class="icons">
+      <div class="icon"><div class="ipx green"><div class="l3-small"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="48" stroke="#fff" stroke-width="6" opacity=".3"/><circle cx="60" cy="60" r="34" stroke="#fff" stroke-width="6" opacity=".6"/><circle cx="60" cy="60" r="20" fill="#fff"/><path d="M88 32 L 91 38 L 97 38 L 92 42 L 94 48 L 88 45 L 82 48 L 84 42 L 79 38 L 85 38 Z" fill="#fff"/></svg></div></div><span>icon</span></div>
+      <div class="icon"><div class="ipx ink"><div class="l3-small"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="48" stroke="#00B888" stroke-width="6" opacity=".3"/><circle cx="60" cy="60" r="34" stroke="#00B888" stroke-width="6" opacity=".6"/><circle cx="60" cy="60" r="20" fill="#00B888"/><path d="M88 32 L 91 38 L 97 38 L 92 42 L 94 48 L 88 45 L 82 48 L 84 42 L 79 38 L 85 38 Z" fill="#00B888"/></svg></div></div><span>dark</span></div>
+      <div class="icon"><div class="ipx white"><div class="l3-small"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="48" stroke="#0A100C" stroke-width="6" opacity=".25"/><circle cx="60" cy="60" r="34" stroke="#0A100C" stroke-width="6" opacity=".5"/><circle cx="60" cy="60" r="20" fill="#0A100C"/><path d="M88 32 L 91 38 L 97 38 L 92 42 L 94 48 L 88 45 L 82 48 L 84 42 L 79 38 L 85 38 Z" fill="#0A100C"/></svg></div></div><span>light</span></div>
+    </div>
+    <div class="pick">Best if: you want premium health-tech / Apple Health</div>
+  </div>
+
+</div>
+
+<p class="ft">Reply with <strong>01</strong>, <strong>02</strong>, or <strong>03</strong>.<br>
+If you can't pick — my recommendation is <strong>02 Bite S</strong>: most memorable, food-coded immediately, scales from app icon to billboard.</p>
+
+</body>
+</html>

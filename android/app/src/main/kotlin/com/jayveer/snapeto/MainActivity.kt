@@ -1,4 +1,4 @@
-package com.jayveer.snapeto.snapeto
+package com.jayveer.snapeto
 
 import io.flutter.embedding.android.FlutterActivity
 
